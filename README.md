@@ -56,13 +56,3 @@ python train_yolov8.py
 ```
 
 Mặc định script dùng GPU CUDA đầu tiên (`device=0`). Nếu chạy bằng CPU, sửa thành `device="cpu"` trong `train_yolov8.py`. File trọng số `yolov8s.pt` sẽ được Ultralytics tải khi cần nếu máy có kết nối mạng.
-
-## Đẩy mã nguồn lên GitHub
-
-Chỉ thêm các file mã nguồn và tài liệu cần chia sẻ. Tải dữ liệu từ Kaggle theo hướng dẫn trên thay vì đưa toàn bộ ảnh hoặc file ZIP vào Git.
-
-```powershell
-git add README.md
-git commit -m "Huong dan tai du lieu tu Kaggle"
-git push origin main
-```
