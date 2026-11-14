@@ -11,6 +11,10 @@ Dự án dùng YOLOv8s để phát hiện 7 nhóm biển báo trên bộ dữ li
 
 Các lệnh dưới đây dùng PowerShell trên Windows. Chạy tại thư mục gốc dự án sau bước tải mã nguồn.
 
+### Chạy toàn bộ quy trình
+
+Sau khi tạo và kích hoạt môi trường Python, chạy `python run_all.py` tại thư mục dự án. File này cài thư viện, chuẩn bị dữ liệu và huấn luyện; tự chọn GPU CUDA nếu có, nếu không sẽ dùng CPU (có thể rất chậm). Việc dự đoán trên ảnh riêng thực hiện sau khi huấn luyện theo mục 6. Chạy lại sẽ chuyển đổi dữ liệu và bắt đầu một lần huấn luyện mới.
+
 ## 2. Tải mã nguồn và tạo môi trường Python
 
 ```powershell
