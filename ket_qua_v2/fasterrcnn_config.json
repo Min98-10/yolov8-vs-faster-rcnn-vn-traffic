@@ -1,0 +1,17 @@
+{
+  "epochs": 20,
+  "batch": 2,
+  "workers": 0,
+  "lr": 0.005,
+  "seed": 42,
+  "device": "cuda",
+  "limit_train": null,
+  "limit_val": null,
+  "output": "C:\\trafic\\vn-traffic-sign-detection\\experiments\\F1_fasterrcnn_v2",
+  "resume": null,
+  "no_pretrained": false,
+  "train_images": 3573,
+  "val_images": 441,
+  "torch": "2.11.0+cu128",
+  "torchvision": "0.26.0+cu128"
+}

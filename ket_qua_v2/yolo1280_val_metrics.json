@@ -1,0 +1,24 @@
+{
+  "annotations": "datasets\\vn_signs_split_v2_reviewed\\annotations\\val.json",
+  "predictions": "experiments\\compare_yolo_640_1280_val\\yolo1280_predictions.json",
+  "metrics": {
+    "AP50_95": 0.4594324568701516,
+    "AP50": 0.6972306392737082,
+    "AP75": 0.5147648543694793,
+    "AP_small": 0.426704030783987,
+    "AP_medium": 0.6250773207002718,
+    "AP_large": 0.6850730303799611,
+    "AR_1": 0.39493549445702436,
+    "AR_10": 0.5166615316754083,
+    "AR_100": 0.5166615316754083,
+    "AR_small": 0.4853414181076351,
+    "AR_medium": 0.6666198822926852,
+    "AR_large": 0.721
+  },
+  "iou_thresholds": "0.50:0.05:0.95",
+  "max_detections": [
+    1,
+    10,
+    100
+  ]
+}

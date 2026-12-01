@@ -1,0 +1,14 @@
+﻿# Local environments, datasets, model weights and generated artifacts
+.venv/
+__pycache__/
+*.py[cod]
+data/
+datasets/
+runs/
+experiments/
+kiem_tra_split_v1/
+kiem_tra_split_v2/
+tensorboard_logs/
+*.pt
+*.pth
+*.log

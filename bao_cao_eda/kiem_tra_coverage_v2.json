@@ -1,0 +1,77 @@
+[
+  {
+    "group": 7,
+    "file": "7288.png",
+    "annotation_id": 5700,
+    "category": 5,
+    "bbox": [
+      912,
+      409,
+      13,
+      13
+    ],
+    "best_iou": 0.796,
+    "chosen_category": 4,
+    "kind": "class_conflict"
+  },
+  {
+    "group": 7,
+    "file": "10718.png",
+    "annotation_id": 8369,
+    "category": 5,
+    "bbox": [
+      913,
+      409,
+      12,
+      12
+    ],
+    "best_iou": 0.923,
+    "chosen_category": 4,
+    "kind": "class_conflict"
+  },
+  {
+    "group": 8,
+    "file": "10799.png",
+    "annotation_id": 9172,
+    "category": 5,
+    "bbox": [
+      636,
+      281,
+      27,
+      28
+    ],
+    "best_iou": 0.899,
+    "chosen_category": 4,
+    "kind": "class_conflict"
+  },
+  {
+    "group": 8,
+    "file": "10799.png",
+    "annotation_id": 9173,
+    "category": 5,
+    "bbox": [
+      598,
+      276,
+      30,
+      29
+    ],
+    "best_iou": 0.933,
+    "chosen_category": 4,
+    "kind": "class_conflict"
+  },
+  {
+    "group": 8,
+    "file": "10799.png",
+    "annotation_id": 9174,
+    "category": 5,
+    "bbox": [
+      558,
+      272,
+      32,
+      30
+    ],
+    "best_iou": 0.968,
+    "chosen_category": 4,
+    "kind": "class_conflict"
+  }
+]

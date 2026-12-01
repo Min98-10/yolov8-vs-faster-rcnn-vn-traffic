@@ -1,0 +1,24 @@
+{
+  "annotations": "datasets\\vn_signs_split_v2_reviewed\\annotations\\val.json",
+  "predictions": "experiments\\compare_yolo_frcnn_val\\fasterrcnn_predictions.json",
+  "metrics": {
+    "AP50_95": 0.3910271115988114,
+    "AP50": 0.6300549555183068,
+    "AP75": 0.4136269804535517,
+    "AP_small": 0.3364397921876544,
+    "AP_medium": 0.6304644054463633,
+    "AP_large": 0.7375004500450044,
+    "AR_1": 0.36113809052541007,
+    "AR_10": 0.49171120690298115,
+    "AR_100": 0.4952594912435446,
+    "AR_small": 0.4546242617857314,
+    "AR_medium": 0.6767735767243158,
+    "AR_large": 0.772
+  },
+  "iou_thresholds": "0.50:0.05:0.95",
+  "max_detections": [
+    1,
+    10,
+    100
+  ]
+}

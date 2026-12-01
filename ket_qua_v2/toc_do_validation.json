@@ -1,0 +1,18 @@
+{
+  "yolo": {
+    "mean_ms": 39.9671379999927,
+    "median_ms": 40.82160000001522,
+    "fps": 25.020555637488545,
+    "images": 50,
+    "warmup": 10
+  },
+  "fasterrcnn": {
+    "mean_ms": 88.92463799999405,
+    "median_ms": 88.99264999996603,
+    "fps": 11.245477322045065,
+    "images": 50,
+    "warmup": 10
+  },
+  "method": "batch 1; disk decode, RGB conversion, preprocessing, GPU transfer, inference, NMS and output CPU transfer; CUDA synchronized; no drawing or save; same 50 validation images; GPU shared with desktop",
+  "gpu": "NVIDIA GeForce RTX 3060"
+}

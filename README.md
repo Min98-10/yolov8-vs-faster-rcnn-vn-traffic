@@ -157,3 +157,16 @@ vn-traffic-sign-detection/
 ```
 
 `data.yaml` chứa đường dẫn tuyệt đối trên máy đang chạy. Nếu chuyển dự án sang vị trí hoặc máy khác, chạy lại `setup_data.py` hoặc `convert_to_yolo.py` để cập nhật đường dẫn.
+
+## Thí nghiệm v2: YOLOv8 và Faster R-CNN
+
+Phần dưới mô tả thí nghiệm cục bộ bổ sung; hướng dẫn phía trên là pipeline YOLO ban đầu. Dữ liệu và checkpoint không đi kèm commit này. Cần Python, PyTorch/torchvision tương thích, `ultralytics`, `pycocotools`, `numpy`, `pillow`, `matplotlib`, `tqdm` và `kagglehub`; máy đã chạy dùng Python 3.13, torch 2.11.0+cu128, torchvision 0.26.0+cu128 và ultralytics 8.4.220. Cài PyTorch CUDA phù hợp với hệ thống trước khi cài các thư viện còn lại.
+
+- `prepare_split.py`: tạo split v1 từ dữ liệu gốc `data/raw/traffic_train`, theo `street_id`, seed 42. Script không ghi đè dữ liệu đích đã tồn tại.
+- `tao_split_v2_reviewed.py`: tạo v2 từ v1 và `bao_cao_eda/anh_trung_khac_nhan.json`. Các lựa chọn ảnh đại diện và giới hạn kiểm tra nhãn cần được xem xét theo `bao_cao_eda/kiem_tra_lai_v2.md`. Kiểm tra bằng `python kiem_tra_v2.py`.
+- `train_y1_v2.py`, `train_y2_v2_1280.py`: huấn luyện YOLOv8s 640/1280. Lần chạy 1280 đã giảm batch 8 xuống 4 sau epoch 2 do hết bộ nhớ; đây là khác biệt cần ghi trong báo cáo.
+- `train_fasterrcnn.py`: huấn luyện Faster R-CNN pretrained COCO, chọn checkpoint bằng AP validation. `python train_fasterrcnn.py --help` hiển thị tùy chọn.
+- `compare_yolo_val.py`, `evaluate_frcnn_val.py`, `danh_gia_coco.py` và `do_toc_do_yolo_frcnn_val.py`: xuất dự đoán validation, tính COCO và đo tốc độ. Các script so sánh hiện dùng đường dẫn checkpoint cố định dưới `experiments/`; cần đặt checkpoint đúng vị trí hoặc sửa đường dẫn trước khi chạy. `compare_test_v2.py` tạo thư mục kết quả mới và từ chối ghi đè.
+- `ket_qua_v2/` lưu số liệu và cấu hình đã công bố, không chứa trọng số. Các file có đường dẫn tuyệt đối là dữ liệu lịch sử, không phải đường dẫn di động.
+
+So sánh trên validation bằng COCOeval: YOLOv8s 1280 mAP50 69,72%, mAP50:95 45,94%, AP nhỏ 42,67%; Faster R-CNN lần lượt 63,01%, 39,10%, 33,64%. Hai mô hình dùng đầu vào và NMS khác nhau. Validation được dùng chọn mô hình; một số ảnh test cũng đã được xem và test đã được đánh giá trước đây, cần ghi rõ khi báo cáo. Kết quả so sánh nằm trong `ket_qua_v2/bao_cao_so_sanh_validation.md`.

@@ -1,0 +1,18 @@
+{
+  "yolo640": {
+    "mean_ms": 34.4219199999975,
+    "median_ms": 34.984050000019806,
+    "fps": 29.051255711478984,
+    "images": 50,
+    "warmup": 10
+  },
+  "yolo1280": {
+    "mean_ms": 39.88933999999858,
+    "median_ms": 40.634850000031975,
+    "fps": 25.069354368862346,
+    "images": 50,
+    "warmup": 10
+  },
+  "method": "batch 1, 50 validation images, 10 warmup, disk decode through CPU output, no drawing or save, CUDA synchronize",
+  "gpu": "NVIDIA GeForce RTX 3060"
+}

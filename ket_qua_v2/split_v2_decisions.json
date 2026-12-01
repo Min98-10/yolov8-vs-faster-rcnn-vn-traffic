@@ -1,0 +1,349 @@
+[
+  {
+    "group": 1,
+    "status": "proposed",
+    "keep": {
+      "split": "train",
+      "image_id": 190,
+      "file": "190.png"
+    },
+    "remove": [
+      {
+        "split": "train",
+        "image_id": 382,
+        "file": "382.png"
+      },
+      {
+        "split": "train",
+        "image_id": 865,
+        "file": "865.png"
+      }
+    ],
+    "rule": "fewest boxes then smallest ID; needs review"
+  },
+  {
+    "group": 2,
+    "status": "proposed",
+    "keep": {
+      "split": "train",
+      "image_id": 1503,
+      "file": "1503.png"
+    },
+    "remove": [
+      {
+        "split": "train",
+        "image_id": 7120,
+        "file": "7120.png"
+      }
+    ],
+    "rule": "fewest boxes then smallest ID; needs review"
+  },
+  {
+    "group": 3,
+    "status": "proposed",
+    "keep": {
+      "split": "train",
+      "image_id": 3247,
+      "file": "3247.png"
+    },
+    "remove": [
+      {
+        "split": "train",
+        "image_id": 3524,
+        "file": "3524.png"
+      },
+      {
+        "split": "train",
+        "image_id": 3559,
+        "file": "3559.png"
+      },
+      {
+        "split": "train",
+        "image_id": 3591,
+        "file": "3591.png"
+      },
+      {
+        "split": "train",
+        "image_id": 3881,
+        "file": "3881.png"
+      }
+    ],
+    "rule": "fewest boxes then smallest ID; needs review"
+  },
+  {
+    "group": 4,
+    "status": "proposed",
+    "keep": {
+      "split": "train",
+      "image_id": 3264,
+      "file": "3264.png"
+    },
+    "remove": [
+      {
+        "split": "train",
+        "image_id": 3663,
+        "file": "3663.png"
+      },
+      {
+        "split": "train",
+        "image_id": 3707,
+        "file": "3707.png"
+      },
+      {
+        "split": "train",
+        "image_id": 3843,
+        "file": "3843.png"
+      }
+    ],
+    "rule": "fewest boxes then smallest ID; needs review"
+  },
+  {
+    "group": 5,
+    "status": "proposed",
+    "keep": {
+      "split": "train",
+      "image_id": 5113,
+      "file": "5113.png"
+    },
+    "remove": [
+      {
+        "split": "train",
+        "image_id": 5454,
+        "file": "5454.png"
+      }
+    ],
+    "rule": "fewest boxes then smallest ID; needs review"
+  },
+  {
+    "group": 6,
+    "status": "proposed",
+    "keep": {
+      "split": "train",
+      "image_id": 5653,
+      "file": "5653.png"
+    },
+    "remove": [
+      {
+        "split": "train",
+        "image_id": 5924,
+        "file": "5924.png"
+      }
+    ],
+    "rule": "fewest boxes then smallest ID; needs review"
+  },
+  {
+    "group": 7,
+    "status": "proposed",
+    "keep": {
+      "split": "train",
+      "image_id": 8248,
+      "file": "8248.png"
+    },
+    "remove": [
+      {
+        "split": "train",
+        "image_id": 7288,
+        "file": "7288.png"
+      },
+      {
+        "split": "train",
+        "image_id": 10718,
+        "file": "10718.png"
+      }
+    ],
+    "rule": "visual candidate with right-side signs"
+  },
+  {
+    "group": 8,
+    "status": "proposed",
+    "keep": {
+      "split": "train",
+      "image_id": 7426,
+      "file": "7426.png"
+    },
+    "remove": [
+      {
+        "split": "train",
+        "image_id": 10799,
+        "file": "10799.png"
+      }
+    ],
+    "rule": "fewest boxes then smallest ID; needs review"
+  },
+  {
+    "group": 9,
+    "status": "proposed",
+    "keep": {
+      "split": "train",
+      "image_id": 7590,
+      "file": "7590.png"
+    },
+    "remove": [
+      {
+        "split": "train",
+        "image_id": 9300,
+        "file": "9300.png"
+      },
+      {
+        "split": "train",
+        "image_id": 9478,
+        "file": "9478.png"
+      },
+      {
+        "split": "train",
+        "image_id": 11652,
+        "file": "11652.png"
+      }
+    ],
+    "rule": "fewest boxes then smallest ID; needs review"
+  },
+  {
+    "group": 10,
+    "status": "proposed",
+    "keep": {
+      "split": "train",
+      "image_id": 8433,
+      "file": "8433.png"
+    },
+    "remove": [
+      {
+        "split": "train",
+        "image_id": 9107,
+        "file": "9107.png"
+      }
+    ],
+    "rule": "fewest boxes then smallest ID; needs review"
+  },
+  {
+    "group": 11,
+    "status": "proposed",
+    "keep": {
+      "split": "train",
+      "image_id": 8615,
+      "file": "8615.png"
+    },
+    "remove": [
+      {
+        "split": "train",
+        "image_id": 9010,
+        "file": "9010.png"
+      }
+    ],
+    "rule": "visual candidate; overlapping boxes reduced to one"
+  },
+  {
+    "group": 12,
+    "status": "proposed",
+    "keep": {
+      "split": "train",
+      "image_id": 9272,
+      "file": "9272.png"
+    },
+    "remove": [
+      {
+        "split": "train",
+        "image_id": 10544,
+        "file": "10544.png"
+      }
+    ],
+    "rule": "fewest boxes then smallest ID; needs review"
+  },
+  {
+    "group": 13,
+    "status": "proposed",
+    "keep": {
+      "split": "train",
+      "image_id": 10483,
+      "file": "10483.png"
+    },
+    "remove": [
+      {
+        "split": "train",
+        "image_id": 10350,
+        "file": "10350.png"
+      }
+    ],
+    "rule": "fewest boxes then smallest ID; needs review"
+  },
+  {
+    "group": 14,
+    "status": "proposed",
+    "keep": {
+      "split": "val",
+      "image_id": 1170,
+      "file": "1170.png"
+    },
+    "remove": [
+      {
+        "split": "val",
+        "image_id": 1720,
+        "file": "1720.png"
+      }
+    ],
+    "rule": "fewest boxes then smallest ID; needs review"
+  },
+  {
+    "group": 15,
+    "status": "proposed",
+    "keep": {
+      "split": "val",
+      "image_id": 8201,
+      "file": "8201.png"
+    },
+    "remove": [
+      {
+        "split": "val",
+        "image_id": 9189,
+        "file": "9189.png"
+      },
+      {
+        "split": "val",
+        "image_id": 10215,
+        "file": "10215.png"
+      },
+      {
+        "split": "val",
+        "image_id": 10613,
+        "file": "10613.png"
+      }
+    ],
+    "rule": "fewest boxes then smallest ID; needs review"
+  },
+  {
+    "group": 16,
+    "status": "proposed",
+    "keep": {
+      "split": "test",
+      "image_id": 6989,
+      "file": "6989.png"
+    },
+    "remove": [
+      {
+        "split": "test",
+        "image_id": 8766,
+        "file": "8766.png"
+      },
+      {
+        "split": "test",
+        "image_id": 8968,
+        "file": "8968.png"
+      },
+      {
+        "split": "test",
+        "image_id": 9122,
+        "file": "9122.png"
+      },
+      {
+        "split": "test",
+        "image_id": 9216,
+        "file": "9216.png"
+      },
+      {
+        "split": "test",
+        "image_id": 11843,
+        "file": "11843.png"
+      }
+    ],
+    "rule": "fewest boxes then smallest ID; needs review"
+  }
+]

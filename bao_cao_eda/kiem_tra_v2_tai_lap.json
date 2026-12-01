@@ -1,0 +1,48 @@
+{
+  "summary": {
+    "train": {
+      "images": 3573,
+      "annotations": 8521,
+      "streets": 30,
+      "classes": {
+        "1": 1058,
+        "2": 1817,
+        "3": 456,
+        "4": 778,
+        "5": 1375,
+        "6": 2279,
+        "7": 758
+      }
+    },
+    "val": {
+      "images": 441,
+      "annotations": 1017,
+      "streets": 4,
+      "classes": {
+        "1": 106,
+        "2": 127,
+        "3": 47,
+        "4": 71,
+        "5": 101,
+        "6": 452,
+        "7": 113
+      }
+    },
+    "test": {
+      "images": 455,
+      "annotations": 1211,
+      "streets": 4,
+      "classes": {
+        "1": 204,
+        "2": 240,
+        "3": 46,
+        "4": 82,
+        "5": 270,
+        "6": 250,
+        "7": 119
+      }
+    }
+  },
+  "errors": [],
+  "limitations": "Checks consistency and dimensions, not semantic correctness or missing labels."
+}
