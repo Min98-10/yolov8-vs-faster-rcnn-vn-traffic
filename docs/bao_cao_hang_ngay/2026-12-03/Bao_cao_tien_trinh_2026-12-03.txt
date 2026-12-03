@@ -1,0 +1,33 @@
+﻿BÁO CÁO TIẾN TRÌNH CÔNG VIỆC HẰNG NGÀY
+Ngày: 03/12/2026
+Người thực hiện: Minh
+Đề tài: Phát hiện biển báo giao thông Việt Nam
+
+1. ĐỐI CHIẾU YÊU CẦU VÀ TIẾN ĐỘ
+- Đọc lại kế hoạch; đối chiếu yêu cầu YOLOv8, Faster R-CNN, đánh giá mAP, AP biển nhỏ, báo cáo ACL và các hướng mở rộng.
+- Tổng hợp công việc đã thực hiện và phần tiếp theo để chuẩn bị phân công trong nhóm.
+
+2. PHÂN CÔNG CÔNG VIỆC
+- Chuẩn bị kế hoạch công việc riêng cho Hoàng Anh và Thế Anh, dựa trên các kết quả mô hình, nhãn và phân tích đã có.
+- Hoàng Anh được giao phần dữ liệu, EDA, tổng hợp phân tích lỗi và mở rộng xử lý mất cân bằng lớp.
+- Thế Anh được giao phần môi trường, bảng kết quả, tiling và video demo; demo dự kiến chạy trên máy của Thế Anh.
+- Tài liệu phân công: docs/bao_cao_hang_ngay/2026-12-03/Phan_cong_cong_viec.docx.
+- Đây là phân công dự kiến; không ghi nhận các thí nghiệm mở rộng đã hoàn thành.
+
+3. TÀI LIỆU THAM KHẢO
+- Theo xác nhận của nhóm, đã đọc ba bài: YOLO gốc (Redmon và cộng sự), Faster R-CNN (Ren và cộng sự), SAHI (Akyon và cộng sự).
+- Đã lưu ba file PDF, danh mục và BibTeX tại docs/tai_lieu_tham_khao/; cập nhật thông tin phục vụ proposal và milestone.
+
+4. PROPOSAL VÀ MILESTONE
+- Đã chuẩn bị và lưu Proposal.pdf và Milestone.pdf trong docs/proposal_milestone/.
+- Kiểm tra số trang: proposal 2 trang, milestone 3 trang. Đây là kiểm tra số trang file hiện có, không xác nhận thời gian nộp hay việc giảng viên đã duyệt.
+- Đã tạo commit b765e17 để lưu hai file trong Git.
+
+5. SẢN PHẨM VÀ ĐƯỜNG DẪN
+- Đề bài: docs/de_bai/Document.pdf.
+- Thông tin chuẩn bị proposal/milestone: docs/THONG_TIN_PROPOSAL_MILESTONE.txt.
+- Proposal và milestone: docs/proposal_milestone/.
+- Ba bài báo và thông tin trích dẫn: docs/tai_lieu_tham_khao/.
+- Báo cáo và phân công ngày 03/12: docs/bao_cao_hang_ngay/2026-12-03/.
+
+Ghi chú: Báo cáo ghi nhận công việc có thể đối chiếu trong phiên làm việc và file dự án ngày 03/12/2026; trạng thái đẩy commit lên GitHub cần kiểm tra bằng git status và git log.
