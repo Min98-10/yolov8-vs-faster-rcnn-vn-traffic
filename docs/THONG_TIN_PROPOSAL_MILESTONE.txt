@@ -93,3 +93,7 @@ Nhãn gốc do dataset cung cấp, có thể sai hoặc thiếu. Dự án đã k
 “Hãy đọc docs/THONG_TIN_PROPOSAL_MILESTONE.txt, docs/de_bai/Document.pdf, README.md và các file nguồn được dẫn. Tạo HAI tài liệu riêng bằng tiếng Việt theo template ACL: proposal tối đa 2 trang và milestone tối đa 4 trang. Bám sát mốc thời gian do tôi cung cấp; nếu chưa có mốc, để chỗ trống và hỏi tôi. Sử dụng số liệu có nguồn, phân biệt validation/test và ghi rõ giới hạn. Không bịa bài báo đã đọc, tên thành viên, kết quả mở rộng hay ngày nộp. Trước khi viết, liệt kê các thông tin còn thiếu cần nhóm xác nhận. Sau khi dựng, kiểm tra số trang thực tế của PDF.”
 
 Khi trình bày kết quả, nêu file nguồn tương ứng để nhóm có thể kiểm tra. Khi xuất PDF phải tự mở hoặc render kiểm tra; không khẳng định đúng 2/4 trang nếu chưa kiểm tra thực tế. Báo cáo cần khai báo công cụ AI và trích dẫn thư viện/pretrained theo quy định đề bài.
+
+7. CẬP NHẬT TÀI LIỆU ĐÃ ĐỌC
+
+Theo xác nhận của nhóm, đã đọc ba bài YOLO gốc (Redmon và cộng sự), Faster R-CNN (Ren và cộng sự) và SAHI (Akyon và cộng sự). Danh mục đầy đủ, link bài và file BibTeX nằm tại docs/tai_lieu_tham_khao/DANH_SACH_BAI_DA_DOC.txt và references.bib. YOLO gốc không phải bài riêng về YOLOv8. Khi soạn proposal, dựa trên nội dung thực sự nhóm đã đọc và kiểm tra lại trích dẫn. PDF chỉ được coi là có sẵn tại máy khi đã tải thành công; có script tai_pdf.py để tải từ arXiv.

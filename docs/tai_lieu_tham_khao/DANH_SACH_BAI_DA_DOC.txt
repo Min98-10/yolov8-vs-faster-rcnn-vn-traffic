@@ -1,0 +1,25 @@
+﻿TÀI LIỆU THAM KHẢO NHÓM ĐÃ ĐỌC
+
+Theo xác nhận của nhóm, ba bài sau đã được đọc để phục vụ proposal và nghiên cứu đề tài. Nhóm cần thống nhất nội dung từng thành viên thực sự đã đọc và kiểm tra cách trích dẫn trước khi nộp.
+
+1. Joseph Redmon, Santosh Divvala, Ross Girshick, Ali Farhadi. You Only Look Once: Unified, Real-Time Object Detection. arXiv:1506.02640, 2015; phiên bản trên arXiv cập nhật năm 2016.
+   Nội dung: cách tiếp cận phát hiện đối tượng một giai đoạn.
+   Lưu ý: đây là bài YOLO gốc, không phải bài riêng về YOLOv8.
+   Trang bài báo: https://arxiv.org/abs/1506.02640
+   PDF: https://arxiv.org/pdf/1506.02640
+
+2. Shaoqing Ren, Kaiming He, Ross Girshick, Jian Sun. Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks. arXiv:1506.01497, 2015.
+   Nội dung: Faster R-CNN và mạng đề xuất vùng RPN trong phát hiện hai giai đoạn.
+   Trang bài báo: https://arxiv.org/abs/1506.01497
+   PDF: https://arxiv.org/pdf/1506.01497
+
+3. Fatih Cagatay Akyon, Sinan Onur Altinuc, Alptekin Temizel. Slicing Aided Hyper Inference and Fine-tuning for Small Object Detection. arXiv:2202.06934, 2022.
+   Nội dung: phương pháp cắt ảnh SAHI cho phát hiện đối tượng nhỏ; liên quan đến hướng mở rộng tiling.
+   Trang bài báo: https://arxiv.org/abs/2202.06934
+   PDF: https://arxiv.org/pdf/2202.06934
+
+File references.bib chứa trích dẫn theo bản arXiv. Kiểm tra và chỉnh thông tin ấn bản hội nghị/tạp chí nếu nhóm sử dụng phiên bản công bố khác. YOLOv8/Ultralytics và torchvision cũng cần được trích dẫn đúng phiên bản phần mềm đã dùng.
+
+TẢI PDF: từ thư mục gốc repository, chạy:
+    python docs/tai_lieu_tham_khao/tai_pdf.py
+Script tải từ arXiv, kiểm tra chữ ký PDF và không ghi đè file đã tồn tại. Nếu môi trường Codex bị chặn mạng, chạy lệnh trong PowerShell có kết nối Internet của bạn.
