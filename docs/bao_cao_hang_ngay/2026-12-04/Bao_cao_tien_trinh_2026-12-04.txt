@@ -1,0 +1,11 @@
+﻿BÁO CÁO TIẾN TRÌNH CÔNG VIỆC HẰNG NGÀY
+Ngày: 04/12/2026
+Người thực hiện: Minh
+Đề tài: Phát hiện biển báo giao thông Việt Nam
+
+1. CÔNG VIỆC ĐANG THỰC HIỆN
+- Tổng hợp và phân tích lỗi của mô hình phát hiện biển báo.
+- So sánh và giải thích kết quả giữa các mô hình.
+
+2. TÌNH TRẠNG
+- Hai nội dung trên đang được thực hiện; kết quả và nhận xét sẽ được bổ sung sau khi hoàn thành.
