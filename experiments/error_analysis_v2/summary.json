@@ -1,0 +1,249 @@
+{
+  "dataset": {
+    "ground_truth": "datasets\\vn_signs_split_v2_reviewed\\annotations\\val.json",
+    "images_dir": "datasets\\vn_signs_split_v2_reviewed\\images\\val",
+    "images": 441,
+    "annotations": 1017,
+    "small_gt": 826,
+    "categories": [
+      {
+        "supercategory": "Cấm ngược chiều",
+        "id": 1,
+        "name": "Cấm ngược chiều"
+      },
+      {
+        "supercategory": "Cấm dừng và đỗ",
+        "id": 2,
+        "name": "Cấm dừng và đỗ"
+      },
+      {
+        "supercategory": "Cấm rẽ",
+        "id": 3,
+        "name": "Cấm rẽ"
+      },
+      {
+        "supercategory": "Giới hạn tốc độ",
+        "id": 4,
+        "name": "Giới hạn tốc độ"
+      },
+      {
+        "supercategory": "Cấm còn lại",
+        "id": 5,
+        "name": "Cấm còn lại"
+      },
+      {
+        "supercategory": "Nguy hiểm",
+        "id": 6,
+        "name": "Nguy hiểm"
+      },
+      {
+        "supercategory": "Hiệu lệnh",
+        "id": 7,
+        "name": "Hiệu lệnh"
+      }
+    ]
+  },
+  "parameters": {
+    "confidence_min_inclusive": 0.25,
+    "tp_iou_min_inclusive": 0.5,
+    "localization_candidate_iou_min_inclusive": 0.1,
+    "small_bbox_area_strictly_less_than_px2": 1024,
+    "matching": "per image, score descending; match same class to highest-IoU unmatched GT; tie lower GT ID; one-to-one",
+    "fp_classification_order": [
+      "wrong_class",
+      "duplicate",
+      "localization",
+      "background",
+      "other_unmatched"
+    ]
+  },
+  "definitions": {
+    "TP": "prediction same class and IoU >= 0.50 with unmatched GT",
+    "FP": "any prediction not TP",
+    "FN": "GT not matched by a TP; includes GT with wrong-class or localization candidate",
+    "wrong_class": "unmatched prediction overlaps one previously unclaimed FN GT of different class at IoU >= 0.50, one-to-one between wrong-class predictions and FN GT",
+    "duplicate": "unmatched prediction of same class overlaps a TP-matched GT at IoU >= 0.50",
+    "localization": "unmatched prediction same class overlaps an unclaimed FN GT with 0.10 <= IoU < 0.50, one-to-one among localization candidates",
+    "background": "unmatched prediction whose maximum IoU to any GT is < 0.10",
+    "other_unmatched": "remaining FP overlapping GT but not meeting exclusive category rules (including ambiguous overlaps)",
+    "small_FN": "small GT without correct one-to-one TP; subset of FN",
+    "limitations": "Error categories are rule-based diagnostic approximations, not proof of semantic cause. Wrong-class and localization FPs are also associated with an FN; no simple addition of errors and FN. Missing prediction image IDs are treated as zero detections. JSON structure cannot establish provenance/checkpoint integrity. Validation, not independent test."
+  },
+  "inputs": {
+    "datasets\\vn_signs_split_v2_reviewed\\annotations\\val.json": {
+      "sha256": "2f5460558297b445a2cb511dd2e9a06bf2e4a51a939e6c721601723573a687e4",
+      "bytes": 165856
+    },
+    "experiments\\compare_yolo_640_1280_val\\yolo1280_predictions.json": {
+      "sha256": "8482b0ef813c92a8219754c47cc071187e9f86b7ffbad5fee24315c18fb850ca",
+      "bytes": 685013
+    },
+    "experiments\\compare_yolo_frcnn_val\\fasterrcnn_predictions.json": {
+      "sha256": "79eefd03f67559fa715eac851c51969f0afd8fb4185f0190f50cf1ed5c458a90",
+      "bytes": 2426246
+    }
+  },
+  "models": {
+    "yolo1280": {
+      "counts": {
+        "GT": 1017,
+        "predictions": 777,
+        "TP": 685,
+        "FP": 92,
+        "FN": 332,
+        "wrong_class": 24,
+        "localization": 11,
+        "duplicate": 14,
+        "background": 34,
+        "other_unmatched": 9,
+        "small_FN": 286
+      },
+      "per_class": {
+        "1": {
+          "predictions": 79,
+          "TP": 72,
+          "GT": 106,
+          "FP": 7,
+          "FN": 34
+        },
+        "2": {
+          "predictions": 102,
+          "TP": 94,
+          "GT": 127,
+          "FP": 8,
+          "FN": 33
+        },
+        "3": {
+          "predictions": 29,
+          "TP": 27,
+          "GT": 47,
+          "FP": 2,
+          "FN": 20
+        },
+        "4": {
+          "GT": 71,
+          "FN": 23,
+          "predictions": 58,
+          "FP": 10,
+          "TP": 48
+        },
+        "5": {
+          "predictions": 88,
+          "TP": 63,
+          "GT": 101,
+          "FN": 38,
+          "FP": 25
+        },
+        "6": {
+          "predictions": 343,
+          "FP": 36,
+          "TP": 307,
+          "GT": 452,
+          "FN": 145
+        },
+        "7": {
+          "predictions": 78,
+          "TP": 74,
+          "GT": 113,
+          "FP": 4,
+          "FN": 39
+        }
+      },
+      "input_predictions": 4498,
+      "images_with_any_input_prediction": 441,
+      "images_with_no_input_predictions": []
+    },
+    "fasterrcnn": {
+      "counts": {
+        "GT": 1017,
+        "predictions": 1083,
+        "TP": 659,
+        "FP": 424,
+        "FN": 358,
+        "wrong_class": 29,
+        "localization": 26,
+        "duplicate": 37,
+        "background": 154,
+        "other_unmatched": 178,
+        "small_FN": 317
+      },
+      "per_class": {
+        "1": {
+          "predictions": 125,
+          "FP": 52,
+          "TP": 73,
+          "GT": 106,
+          "FN": 33
+        },
+        "2": {
+          "predictions": 113,
+          "TP": 88,
+          "GT": 127,
+          "FP": 25,
+          "FN": 39
+        },
+        "3": {
+          "predictions": 36,
+          "TP": 21,
+          "GT": 47,
+          "FP": 15,
+          "FN": 26
+        },
+        "4": {
+          "predictions": 73,
+          "FP": 26,
+          "GT": 71,
+          "FN": 24,
+          "TP": 47
+        },
+        "5": {
+          "predictions": 110,
+          "FP": 55,
+          "GT": 101,
+          "FN": 46,
+          "TP": 55
+        },
+        "6": {
+          "predictions": 505,
+          "FP": 206,
+          "GT": 452,
+          "FN": 153,
+          "TP": 299
+        },
+        "7": {
+          "predictions": 121,
+          "FP": 45,
+          "TP": 76,
+          "GT": 113,
+          "FN": 37
+        }
+      },
+      "input_predictions": 15948,
+      "images_with_any_input_prediction": 440,
+      "images_with_no_input_predictions": [
+        10785
+      ]
+    }
+  },
+  "small_sign_comparison": {
+    "total_gt": 826,
+    "groups": {
+      "both": 448,
+      "only_yolo1280": 92,
+      "only_fasterrcnn": 61,
+      "neither": 225
+    }
+  },
+  "figures": {
+    "count": 24,
+    "selection": "up to 6 distinct images per group, deterministic seed 42; not random representative sample",
+    "legend": "yellow = target GT, cyan = all GT in GT pane, red = predictions >=0.25; refer to CSV for class/score"
+  },
+  "checks": {
+    "TP_plus_FN_equals_GT": true,
+    "TP_plus_FP_equals_thresholded_predictions": true,
+    "FP_categories_sum_to_FP": true,
+    "small_groups_sum_to_small_GT": true,
+    "small_FN_crosscheck": true
+  }
+}

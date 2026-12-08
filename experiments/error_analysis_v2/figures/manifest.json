@@ -1,0 +1,386 @@
+[
+  {
+    "file": "01_both_img3116_gt1109.jpg",
+    "image_id": 3116,
+    "file_name": "3116.png",
+    "gt_id": 1109,
+    "category_id": 6,
+    "category_name": "Nguy hiểm",
+    "comparison_group": "both",
+    "crop_xyxy": [
+      690,
+      452,
+      871,
+      626
+    ],
+    "note": "GT yellow; all GT cyan or predictions red. Detail class/score in error_review.csv."
+  },
+  {
+    "file": "02_both_img3144_gt1128.jpg",
+    "image_id": 3144,
+    "file_name": "3144.png",
+    "gt_id": 1128,
+    "category_id": 1,
+    "category_name": "Cấm ngược chiều",
+    "comparison_group": "both",
+    "crop_xyxy": [
+      491,
+      404,
+      669,
+      582
+    ],
+    "note": "GT yellow; all GT cyan or predictions red. Detail class/score in error_review.csv."
+  },
+  {
+    "file": "03_both_img10097_gt7670.jpg",
+    "image_id": 10097,
+    "file_name": "10097.png",
+    "gt_id": 7670,
+    "category_id": 6,
+    "category_name": "Nguy hiểm",
+    "comparison_group": "both",
+    "crop_xyxy": [
+      629,
+      391,
+      827,
+      587
+    ],
+    "note": "GT yellow; all GT cyan or predictions red. Detail class/score in error_review.csv."
+  },
+  {
+    "file": "04_both_img7113_gt5570.jpg",
+    "image_id": 7113,
+    "file_name": "7113.png",
+    "gt_id": 5570,
+    "category_id": 7,
+    "category_name": "Hiệu lệnh",
+    "comparison_group": "both",
+    "crop_xyxy": [
+      503,
+      411,
+      679,
+      587
+    ],
+    "note": "GT yellow; all GT cyan or predictions red. Detail class/score in error_review.csv."
+  },
+  {
+    "file": "05_both_img9367_gt7094.jpg",
+    "image_id": 9367,
+    "file_name": "9367.png",
+    "gt_id": 7094,
+    "category_id": 6,
+    "category_name": "Nguy hiểm",
+    "comparison_group": "both",
+    "crop_xyxy": [
+      577,
+      406,
+      756,
+      584
+    ],
+    "note": "GT yellow; all GT cyan or predictions red. Detail class/score in error_review.csv."
+  },
+  {
+    "file": "06_both_img11214_gt9722.jpg",
+    "image_id": 11214,
+    "file_name": "11214.png",
+    "gt_id": 9722,
+    "category_id": 1,
+    "category_name": "Cấm ngược chiều",
+    "comparison_group": "both",
+    "crop_xyxy": [
+      463,
+      371,
+      646,
+      553
+    ],
+    "note": "GT yellow; all GT cyan or predictions red. Detail class/score in error_review.csv."
+  },
+  {
+    "file": "07_only_yolo1280_img3348_gt1207.jpg",
+    "image_id": 3348,
+    "file_name": "3348.png",
+    "gt_id": 1207,
+    "category_id": 5,
+    "category_name": "Cấm còn lại",
+    "comparison_group": "only_yolo1280",
+    "crop_xyxy": [
+      384,
+      400,
+      562,
+      578
+    ],
+    "note": "GT yellow; all GT cyan or predictions red. Detail class/score in error_review.csv."
+  },
+  {
+    "file": "08_only_yolo1280_img10761_gt8443.jpg",
+    "image_id": 10761,
+    "file_name": "10761.png",
+    "gt_id": 8443,
+    "category_id": 6,
+    "category_name": "Nguy hiểm",
+    "comparison_group": "only_yolo1280",
+    "crop_xyxy": [
+      874,
+      391,
+      1081,
+      596
+    ],
+    "note": "GT yellow; all GT cyan or predictions red. Detail class/score in error_review.csv."
+  },
+  {
+    "file": "09_only_yolo1280_img1170_gt586.jpg",
+    "image_id": 1170,
+    "file_name": "1170.png",
+    "gt_id": 586,
+    "category_id": 3,
+    "category_name": "Cấm rẽ",
+    "comparison_group": "only_yolo1280",
+    "crop_xyxy": [
+      713,
+      155,
+      900,
+      341
+    ],
+    "note": "GT yellow; all GT cyan or predictions red. Detail class/score in error_review.csv."
+  },
+  {
+    "file": "10_only_yolo1280_img8887_gt6790.jpg",
+    "image_id": 8887,
+    "file_name": "8887.png",
+    "gt_id": 6790,
+    "category_id": 3,
+    "category_name": "Cấm rẽ",
+    "comparison_group": "only_yolo1280",
+    "crop_xyxy": [
+      652,
+      442,
+      839,
+      626
+    ],
+    "note": "GT yellow; all GT cyan or predictions red. Detail class/score in error_review.csv."
+  },
+  {
+    "file": "11_only_yolo1280_img8845_gt10576.jpg",
+    "image_id": 8845,
+    "file_name": "8845.png",
+    "gt_id": 10576,
+    "category_id": 7,
+    "category_name": "Hiệu lệnh",
+    "comparison_group": "only_yolo1280",
+    "crop_xyxy": [
+      493,
+      410,
+      671,
+      588
+    ],
+    "note": "GT yellow; all GT cyan or predictions red. Detail class/score in error_review.csv."
+  },
+  {
+    "file": "12_only_yolo1280_img10790_gt8654.jpg",
+    "image_id": 10790,
+    "file_name": "10790.png",
+    "gt_id": 8654,
+    "category_id": 7,
+    "category_name": "Hiệu lệnh",
+    "comparison_group": "only_yolo1280",
+    "crop_xyxy": [
+      516,
+      237,
+      702,
+      424
+    ],
+    "note": "GT yellow; all GT cyan or predictions red. Detail class/score in error_review.csv."
+  },
+  {
+    "file": "13_only_fasterrcnn_img7355_gt5748.jpg",
+    "image_id": 7355,
+    "file_name": "7355.png",
+    "gt_id": 5748,
+    "category_id": 3,
+    "category_name": "Cấm rẽ",
+    "comparison_group": "only_fasterrcnn",
+    "crop_xyxy": [
+      709,
+      425,
+      889,
+      605
+    ],
+    "note": "GT yellow; all GT cyan or predictions red. Detail class/score in error_review.csv."
+  },
+  {
+    "file": "14_only_fasterrcnn_img9429_gt7597.jpg",
+    "image_id": 9429,
+    "file_name": "9429.png",
+    "gt_id": 7597,
+    "category_id": 6,
+    "category_name": "Nguy hiểm",
+    "comparison_group": "only_fasterrcnn",
+    "crop_xyxy": [
+      591,
+      409,
+      775,
+      592
+    ],
+    "note": "GT yellow; all GT cyan or predictions red. Detail class/score in error_review.csv."
+  },
+  {
+    "file": "15_only_fasterrcnn_img11470_gt9459.jpg",
+    "image_id": 11470,
+    "file_name": "11470.png",
+    "gt_id": 9459,
+    "category_id": 4,
+    "category_name": "Giới hạn tốc độ",
+    "comparison_group": "only_fasterrcnn",
+    "crop_xyxy": [
+      293,
+      266,
+      477,
+      450
+    ],
+    "note": "GT yellow; all GT cyan or predictions red. Detail class/score in error_review.csv."
+  },
+  {
+    "file": "16_only_fasterrcnn_img9218_gt10238.jpg",
+    "image_id": 9218,
+    "file_name": "9218.png",
+    "gt_id": 10238,
+    "category_id": 6,
+    "category_name": "Nguy hiểm",
+    "comparison_group": "only_fasterrcnn",
+    "crop_xyxy": [
+      1083,
+      344,
+      1267,
+      525
+    ],
+    "note": "GT yellow; all GT cyan or predictions red. Detail class/score in error_review.csv."
+  },
+  {
+    "file": "17_only_fasterrcnn_img9102_gt10056.jpg",
+    "image_id": 9102,
+    "file_name": "9102.png",
+    "gt_id": 10056,
+    "category_id": 2,
+    "category_name": "Cấm dừng và đỗ",
+    "comparison_group": "only_fasterrcnn",
+    "crop_xyxy": [
+      750,
+      197,
+      937,
+      384
+    ],
+    "note": "GT yellow; all GT cyan or predictions red. Detail class/score in error_review.csv."
+  },
+  {
+    "file": "18_only_fasterrcnn_img11135_gt9712.jpg",
+    "image_id": 11135,
+    "file_name": "11135.png",
+    "gt_id": 9712,
+    "category_id": 4,
+    "category_name": "Giới hạn tốc độ",
+    "comparison_group": "only_fasterrcnn",
+    "crop_xyxy": [
+      719,
+      176,
+      935,
+      391
+    ],
+    "note": "GT yellow; all GT cyan or predictions red. Detail class/score in error_review.csv."
+  },
+  {
+    "file": "19_neither_img6821_gt5335.jpg",
+    "image_id": 6821,
+    "file_name": "6821.png",
+    "gt_id": 5335,
+    "category_id": 4,
+    "category_name": "Giới hạn tốc độ",
+    "comparison_group": "neither",
+    "crop_xyxy": [
+      729,
+      168,
+      981,
+      418
+    ],
+    "note": "GT yellow; all GT cyan or predictions red. Detail class/score in error_review.csv."
+  },
+  {
+    "file": "20_neither_img8195_gt6392.jpg",
+    "image_id": 8195,
+    "file_name": "8195.png",
+    "gt_id": 6392,
+    "category_id": 4,
+    "category_name": "Giới hạn tốc độ",
+    "comparison_group": "neither",
+    "crop_xyxy": [
+      625,
+      254,
+      801,
+      431
+    ],
+    "note": "GT yellow; all GT cyan or predictions red. Detail class/score in error_review.csv."
+  },
+  {
+    "file": "21_neither_img9462_gt10216.jpg",
+    "image_id": 9462,
+    "file_name": "9462.png",
+    "gt_id": 10216,
+    "category_id": 6,
+    "category_name": "Nguy hiểm",
+    "comparison_group": "neither",
+    "crop_xyxy": [
+      571,
+      402,
+      748,
+      578
+    ],
+    "note": "GT yellow; all GT cyan or predictions red. Detail class/score in error_review.csv."
+  },
+  {
+    "file": "22_neither_img6330_gt4941.jpg",
+    "image_id": 6330,
+    "file_name": "6330.png",
+    "gt_id": 4941,
+    "category_id": 6,
+    "category_name": "Nguy hiểm",
+    "comparison_group": "neither",
+    "crop_xyxy": [
+      560,
+      412,
+      736,
+      586
+    ],
+    "note": "GT yellow; all GT cyan or predictions red. Detail class/score in error_review.csv."
+  },
+  {
+    "file": "23_neither_img6788_gt5320.jpg",
+    "image_id": 6788,
+    "file_name": "6788.png",
+    "gt_id": 5320,
+    "category_id": 3,
+    "category_name": "Cấm rẽ",
+    "comparison_group": "neither",
+    "crop_xyxy": [
+      762,
+      429,
+      940,
+      609
+    ],
+    "note": "GT yellow; all GT cyan or predictions red. Detail class/score in error_review.csv."
+  },
+  {
+    "file": "24_neither_img9905_gt8245.jpg",
+    "image_id": 9905,
+    "file_name": "9905.png",
+    "gt_id": 8245,
+    "category_id": 6,
+    "category_name": "Nguy hiểm",
+    "comparison_group": "neither",
+    "crop_xyxy": [
+      915,
+      130,
+      1185,
+      393
+    ],
+    "note": "GT yellow; all GT cyan or predictions red. Detail class/score in error_review.csv."
+  }
+]
