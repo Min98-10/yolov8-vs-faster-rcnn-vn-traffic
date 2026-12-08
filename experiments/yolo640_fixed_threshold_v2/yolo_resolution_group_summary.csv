@@ -1,0 +1,17 @@
+﻿scope,total,both,only_yolo640,only_yolo1280,neither
+all,1017,483,33,202,299
+small,826,345,24,195,262
+class_1_all,106,54,2,18,32
+class_2_all,127,75,7,19,26
+class_3_all,47,14,1,13,19
+class_4_all,71,36,1,12,22
+class_5_all,101,34,2,29,36
+class_6_all,452,217,17,90,128
+class_7_all,113,53,3,21,36
+class_1_small,91,42,2,18,29
+class_2_small,92,48,4,17,23
+class_3_small,39,7,0,13,19
+class_4_small,62,27,1,12,22
+class_5_small,75,21,0,26,28
+class_6_small,374,161,14,88,111
+class_7_small,93,39,3,21,30

@@ -1,0 +1,4 @@
+﻿model,wrong_class,localization,duplicate,background,other_unmatched,FP,FN
+yolo640,23,28,19,31,22,123,501
+yolo1280,24,11,14,34,9,92,332
+fasterrcnn,29,26,37,154,178,424,358

@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "thresholds": {
+    "confidence": 0.25,
+    "iou": 0.5,
+    "localization_min_iou": 0.1,
+    "small_area_px2_exclusive_upper": 1024
+  },
+  "counts": {
+    "images": 441,
+    "ground_truth": 1017,
+    "small_ground_truth": 826,
+    "classes": 7
+  },
+  "input_sha256": {
+    "ground_truth": "2f5460558297b445a2cb511dd2e9a06bf2e4a51a939e6c721601723573a687e4",
+    "original_script": "a6b8ec16f87acd3439b768b5d2c3b8607ef1378c0355628b20f51405f52b60b6",
+    "original_summary": "fe251db7dc7c892225912238245eeb56b32f46790c23ae963252f32ee365cf77",
+    "original_error_review": "799e762cc7e7a7bd882e609774677dd603364320372edd90ed7972d32de00386",
+    "original_small_comparison": "a554995d8a32c4dc30bc3e090356965c2cd9a7e7f18ed7df9b24c6b4bf794eaa",
+    "per_class_summary": "1c2ed369223968c43424e9292c8dfcf872efdfba0bdd27d57d8473b65e18ac39",
+    "yolo640_reference": "5c2a336aa9e102c53bdbe05b2bb4eb1d2d933f6507f8d620cf7b1884c6d309bf",
+    "yolo640": "2e57c113bcf98826735d8b78f19fea25e5d315bdc56c6bf1e7d601f37b8265a4",
+    "yolo1280": "8482b0ef813c92a8219754c47cc071187e9f86b7ffbad5fee24315c18fb850ca",
+    "fasterrcnn": "79eefd03f67559fa715eac851c51969f0afd8fb4185f0190f50cf1ed5c458a90",
+    "probe_checkpoint_yolo640": "e9a354dddd83cbb2cae09867b75cd8d8d421a5a24d41a5d1c11ab6f21efbf49c",
+    "probe_checkpoint_fasterrcnn": "2e72e660a69772e52a19caed2ac7555b5aae46b479b7338a31a6826161053110"
+  },
+  "sha256_matches_per_class_summary": true,
+  "original_error_analysis_reproduced_counts_and_per_gt": true,
+  "original_small_sign_comparison_reproduced": true,
+  "one_to_one_TP": true,
+  "all_prediction_thresholds_checked": true,
+  "class_totals_match_overall": true,
+  "small_totals_match_overall": true,
+  "groups_sum_to_ground_truth": true,
+  "sources": [
+    "validation v2 only"
+  ],
+  "images_without_any_prediction": {
+    "yolo640": [
+      6821
+    ],
+    "yolo1280": [],
+    "fasterrcnn": [
+      10785
+    ]
+  },
+  "manual_probe_observations_not_rerun_by_this_script": {
+    "yolo640": {
+      "image_id": 6821,
+      "file_name": "6821.png",
+      "repeat_inference_boxes_at_conf_0_001": 0,
+      "note": "Observed one-image rerun with saved checkpoint and original inference settings; not automatically rerun by this script; does not prove original run history."
+    },
+    "fasterrcnn": {
+      "image_id": 10785,
+      "file_name": "10785.png",
+      "repeat_inference_boxes_at_conf_0_001": 0,
+      "note": "Observed one-image rerun with saved checkpoint and original inference settings; not automatically rerun by this script; does not prove original run history."
+    }
+  }
+}
