@@ -1,0 +1,65 @@
+{
+  "tolerance_absolute": 1e-12,
+  "dataset_counts": {
+    "images": 441,
+    "annotations": 1017,
+    "classes": 7
+  },
+  "checks": {
+    "yolo640": {
+      "AP50": {
+        "per_class_mean": 0.5201510759311307,
+        "cocoeval_overall": 0.5201510759311307,
+        "saved_reference": 0.5201510759311307,
+        "mean_minus_reference": 0.0,
+        "overall_minus_reference": 0.0,
+        "within_tolerance": true
+      },
+      "AP50_95": {
+        "per_class_mean": 0.315162689628143,
+        "cocoeval_overall": 0.315162689628143,
+        "saved_reference": 0.315162689628143,
+        "mean_minus_reference": 0.0,
+        "overall_minus_reference": 0.0,
+        "within_tolerance": true
+      }
+    },
+    "yolo1280": {
+      "AP50": {
+        "per_class_mean": 0.6972306392737081,
+        "cocoeval_overall": 0.6972306392737082,
+        "saved_reference": 0.6972306392737082,
+        "mean_minus_reference": -1.1102230246251565e-16,
+        "overall_minus_reference": 0.0,
+        "within_tolerance": true
+      },
+      "AP50_95": {
+        "per_class_mean": 0.4594324568701516,
+        "cocoeval_overall": 0.4594324568701516,
+        "saved_reference": 0.4594324568701516,
+        "mean_minus_reference": 0.0,
+        "overall_minus_reference": 0.0,
+        "within_tolerance": true
+      }
+    },
+    "fasterrcnn": {
+      "AP50": {
+        "per_class_mean": 0.6300549555183067,
+        "cocoeval_overall": 0.6300549555183068,
+        "saved_reference": 0.6300549555183068,
+        "mean_minus_reference": -1.1102230246251565e-16,
+        "overall_minus_reference": 0.0,
+        "within_tolerance": true
+      },
+      "AP50_95": {
+        "per_class_mean": 0.3910271115988115,
+        "cocoeval_overall": 0.3910271115988114,
+        "saved_reference": 0.3910271115988114,
+        "mean_minus_reference": 5.551115123125783e-17,
+        "overall_minus_reference": 0.0,
+        "within_tolerance": true
+      }
+    }
+  },
+  "all_passed": true
+}

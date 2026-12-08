@@ -1,0 +1,217 @@
+{
+  "dataset": "validation v2",
+  "settings": {
+    "confidence_filter": "none; all stored predictions used",
+    "iou_thresholds": [
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ],
+    "recall_threshold_count": 101,
+    "area": "all",
+    "maxDet": 100
+  },
+  "units": "AP values and deltas are fractions 0–1; deltas are absolute AP, not relative percentage",
+  "classes": [
+    {
+      "id": 1,
+      "name": "Cấm ngược chiều",
+      "ground_truth_count": 106,
+      "models": {
+        "yolo640": {
+          "AP50": 0.5638363448466853,
+          "AP50_95": 0.34914894266517277
+        },
+        "yolo1280": {
+          "AP50": 0.7221658925389446,
+          "AP50_95": 0.4813760809500171
+        },
+        "fasterrcnn": {
+          "AP50": 0.6903303810292251,
+          "AP50_95": 0.44237001921020325
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Cấm dừng và đỗ",
+      "ground_truth_count": 127,
+      "models": {
+        "yolo640": {
+          "AP50": 0.6849773758376254,
+          "AP50_95": 0.3994972460572792
+        },
+        "yolo1280": {
+          "AP50": 0.786875773457618,
+          "AP50_95": 0.49704443891129435
+        },
+        "fasterrcnn": {
+          "AP50": 0.7012536617532029,
+          "AP50_95": 0.42615896663361647
+        }
+      }
+    },
+    {
+      "id": 3,
+      "name": "Cấm rẽ",
+      "ground_truth_count": 47,
+      "models": {
+        "yolo640": {
+          "AP50": 0.35946446148374234,
+          "AP50_95": 0.22962974521859358
+        },
+        "yolo1280": {
+          "AP50": 0.6124781266946571,
+          "AP50_95": 0.4093566840338823
+        },
+        "fasterrcnn": {
+          "AP50": 0.4961268783102999,
+          "AP50_95": 0.31059543585831695
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Giới hạn tốc độ",
+      "ground_truth_count": 71,
+      "models": {
+        "yolo640": {
+          "AP50": 0.5502829324556512,
+          "AP50_95": 0.37696369084659304
+        },
+        "yolo1280": {
+          "AP50": 0.7048126950106351,
+          "AP50_95": 0.5278808979117643
+        },
+        "fasterrcnn": {
+          "AP50": 0.6759378684387788,
+          "AP50_95": 0.5031298194877256
+        }
+      }
+    },
+    {
+      "id": 5,
+      "name": "Cấm còn lại",
+      "ground_truth_count": 101,
+      "models": {
+        "yolo640": {
+          "AP50": 0.39063332779939075,
+          "AP50_95": 0.23046040745653484
+        },
+        "yolo1280": {
+          "AP50": 0.6185346851129937,
+          "AP50_95": 0.4220129816659997
+        },
+        "fasterrcnn": {
+          "AP50": 0.49424116020519304,
+          "AP50_95": 0.3072355833046462
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Nguy hiểm",
+      "ground_truth_count": 452,
+      "models": {
+        "yolo640": {
+          "AP50": 0.5584469696803603,
+          "AP50_95": 0.3023781059388177
+        },
+        "yolo1280": {
+          "AP50": 0.7332193721328418,
+          "AP50_95": 0.4354001068993791
+        },
+        "fasterrcnn": {
+          "AP50": 0.6687223367981845,
+          "AP50_95": 0.3657786843802973
+        }
+      }
+    },
+    {
+      "id": 7,
+      "name": "Hiệu lệnh",
+      "ground_truth_count": 113,
+      "models": {
+        "yolo640": {
+          "AP50": 0.5334161194144602,
+          "AP50_95": 0.3180606892140098
+        },
+        "yolo1280": {
+          "AP50": 0.7025279299682667,
+          "AP50_95": 0.44295600771872423
+        },
+        "fasterrcnn": {
+          "AP50": 0.6837724020932632,
+          "AP50_95": 0.3819212723168744
+        }
+      }
+    }
+  ],
+  "overall": {
+    "yolo640": {
+      "AP50": 0.5201510759311307,
+      "AP50_95": 0.315162689628143
+    },
+    "yolo1280": {
+      "AP50": 0.6972306392737082,
+      "AP50_95": 0.4594324568701516
+    },
+    "fasterrcnn": {
+      "AP50": 0.6300549555183068,
+      "AP50_95": 0.3910271115988114
+    }
+  },
+  "inputs": {
+    "ground_truth": {
+      "path": "datasets\\vn_signs_split_v2_reviewed\\annotations\\val.json",
+      "sha256": "2f5460558297b445a2cb511dd2e9a06bf2e4a51a939e6c721601723573a687e4",
+      "images": 441,
+      "annotations": 1017
+    },
+    "yolo640": {
+      "predictions_path": "experiments/compare_yolo_640_1280_val/yolo640_predictions.json",
+      "prediction_sha256": "2e57c113bcf98826735d8b78f19fea25e5d315bdc56c6bf1e7d601f37b8265a4",
+      "reference_path": "ket_qua_v2/yolo640_val_metrics.json",
+      "reference_sha256": "5c2a336aa9e102c53bdbe05b2bb4eb1d2d933f6507f8d620cf7b1884c6d309bf",
+      "predictions": 4475,
+      "image_ids_with_predictions": 440,
+      "images_with_no_predictions": 1,
+      "lowest_score": 0.0010003265924751759,
+      "confidence_filter_applied": false
+    },
+    "yolo1280": {
+      "predictions_path": "experiments/compare_yolo_640_1280_val/yolo1280_predictions.json",
+      "prediction_sha256": "8482b0ef813c92a8219754c47cc071187e9f86b7ffbad5fee24315c18fb850ca",
+      "reference_path": "ket_qua_v2/yolo1280_val_metrics.json",
+      "reference_sha256": "72ad65d71fa5be4e8d1a63c7ea4020dcc03982c94b3b92a30ca6655408d65e94",
+      "predictions": 4498,
+      "image_ids_with_predictions": 441,
+      "images_with_no_predictions": 0,
+      "lowest_score": 0.0010005696676671505,
+      "confidence_filter_applied": false
+    },
+    "fasterrcnn": {
+      "predictions_path": "experiments/compare_yolo_frcnn_val/fasterrcnn_predictions.json",
+      "prediction_sha256": "79eefd03f67559fa715eac851c51969f0afd8fb4185f0190f50cf1ed5c458a90",
+      "reference_path": "ket_qua_v2/fasterrcnn_val_metrics.json",
+      "reference_sha256": "3e63ebd7af4b604b7ae4c6abf9652a03155c94e4e640fcbdce8da43f44fd80f1",
+      "predictions": 15948,
+      "image_ids_with_predictions": 440,
+      "images_with_no_predictions": 1,
+      "lowest_score": 0.0010001042392104864,
+      "confidence_filter_applied": false
+    }
+  },
+  "limitations": [
+    "Stored prediction JSON cannot independently establish the weights or inference settings used.",
+    "Validation was used for model selection; results are not an independent test.",
+    "Training batch and inference input/NMS settings differ between models."
+  ]
+}
