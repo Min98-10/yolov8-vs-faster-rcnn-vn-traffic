@@ -98,6 +98,12 @@ Kết quả phân tích lưu trong kho dùng confidence ít nhất 0,25 và IoU 
 
 Bảng AP theo lớp tính từ toàn bộ dự đoán lưu cho thấy mức tăng AP50:95 lớn nhất của YOLO 1280 so với YOLO 640 là khoảng 19,16 điểm ở nhóm cấm còn lại. Kho lưu CSV, hình minh họa lỗi và cấu hình của phép đối chiếu. Demo chạy với checkpoint bảy lớp \texttt{clean090} từ một lần huấn luyện trước.
 
+\paragraph{Thử nghiệm tiling bổ sung.}
+Một checkpoint YOLOv8s huấn luyện lại đến epoch 6 được đánh giá tạm thời trên 441 ảnh validation v2 khôi phục; checkpoint này khác với checkpoint lịch sử ở Bảng~\ref{tab:ap}. Cả hai nhánh dùng imgsz 1280, confidence 0,001, NMS IoU 0,7 và tối đa 100 hộp mỗi ảnh. Tiling dùng mảnh 640 pixel, chồng lấn 20\%, ánh xạ hộp về ảnh gốc và NMS theo lớp. AP nhỏ tăng từ 32,10\% lên 33,77\%, trong khi AP50:95 giảm từ 37,71\% xuống 34,70\%. Thời gian trung bình sau đọc ảnh đến đầu ra CPU tăng từ 42,21 lên 136,78 ms/ảnh. GPU RTX 4050 Laptop đồng thời huấn luyện, phép đo gồm lần đầu và không gồm đọc ảnh nên chỉ tham khảo, không so trực tiếp với phép đo RTX 3060 ở trên. Kết quả chỉ áp dụng cho checkpoint và cấu hình thử này; xem \texttt{docs/ket\_qua\_tiling\_video\_the\_anh.md}.
+
+\paragraph{Demo video bổ sung.}
+Đã xử lý 600 khung hình đầu của video giao thông Hà Nội CC0 của Poiana11 trên Wikimedia Commons, xuất video có hộp, tên lớp và độ tin cậy. Tốc độ 14,51 khung hình/giây gồm suy luận, vẽ và ghi, không gồm đọc, có khung đầu và trong lúc GPU đồng thời huấn luyện; chỉ mang tính tham khảo. Video không có nhãn để đánh giá định lượng và chưa xác minh là camera hành trình ô tô.
+
 \section{Kết luận}
 YOLOv8s 1280 đạt AP tổng thể và AP nhỏ cao nhất trên validation v2, còn Faster R-CNN dẫn đầu ở nhóm biển lớn. Kết quả cho thấy giá trị của việc báo cáo AP theo kích thước. Thí nghiệm tiếp theo cần kiểm soát batch khi đổi độ phân giải và đối chiếu AP từng lớp khi khảo sát lấy mẫu cân bằng hoặc chia lát.
 

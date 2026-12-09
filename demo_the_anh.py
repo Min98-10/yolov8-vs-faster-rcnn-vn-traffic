@@ -74,6 +74,7 @@ def main():
     val.add_argument('--images', type=Path, required=True)
     video = sub.add_parser('video')
     video.add_argument('--source', type=Path, required=True)
+    video.add_argument('--max-frames', type=int, default=0, help='Stop after this many frames; 0 means full video')
     args = parser.parse_args()
     if not args.weights.is_file(): parser.error(f'Checkpoint not found: {args.weights}')
     if args.output.exists(): parser.error('Output already exists; select a new directory')
@@ -81,6 +82,7 @@ def main():
         parser.error('Invalid size, threshold, overlap or max-det')
     if args.mode == 'val' and (not args.annotations.is_file() or not args.images.is_dir()): parser.error('Missing annotations or image directory')
     if args.mode == 'video' and not args.source.is_file(): parser.error('Video not found')
+    if args.mode == 'video' and args.max_frames < 0: parser.error('max-frames must be nonnegative')
     try:
         import cv2
         import torch
@@ -131,6 +133,7 @@ def main():
                     cv2.putText(frame, f'{model.names[cls]} {score:.2f}', (p1[0], max(15, p1[1]-5)), cv2.FONT_HERSHEY_SIMPLEX, .5, (0, 255, 0), 1)
                 writer.write(frame)
                 times.append(time.perf_counter() - start)
+                if args.max_frames and len(times) >= args.max_frames: break
         finally:
             cap.release()
             writer.release()

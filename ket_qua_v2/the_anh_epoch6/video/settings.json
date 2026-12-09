@@ -1,0 +1,20 @@
+{
+  "weights": "experiments\\theanh_epoch6\\checkpoint.pt",
+  "output": "experiments\\theanh_epoch6\\video",
+  "device": "0",
+  "imgsz": 1280,
+  "conf": 0.25,
+  "iou": 0.7,
+  "max_det": 100,
+  "tile": 0,
+  "overlap": 0.2,
+  "mode": "video",
+  "source": "data\\demo\\hanoi_cc0.webm",
+  "max_frames": 600,
+  "python": "3.10.11",
+  "torch": "2.11.0+cu128",
+  "ultralytics": "8.4.220",
+  "opencv": "5.1.0",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "checkpoint_sha256": "35442d7fd0d06a18707400183e5b6d54306693dce202f958f78b329bedf7ac7b"
+}

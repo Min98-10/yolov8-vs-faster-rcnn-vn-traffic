@@ -98,6 +98,16 @@ AP tính theo phần trăm. Nguồn là các số liệu COCOeval đã lưu.
 \small Ảnh 1000.png với checkpoint bảy lớp clean090. Demo xuất hộp, nhãn và độ tin cậy.
 \end{frame}
 
+\begin{frame}{Thử nghiệm tiling bổ sung: tạm thời}
+\begin{itemize}
+\item Checkpoint YOLO huấn luyện lại epoch 6, 441 ảnh validation; không phải checkpoint trong bảng kết quả lịch sử.
+\item Mảnh 640, chồng lấn 20\%, imgsz 1280; confidence 0,001, NMS 0,7.
+\item AP nhỏ: 32,10\% toàn ảnh $\rightarrow$ 33,77\% tiling; AP50:95: 37,71\% $\rightarrow$ 34,70\%.
+\item 42,21 $\rightarrow$ 136,78 ms/ảnh; GPU RTX 4050 đồng thời huấn luyện, chỉ tham khảo.
+\item Demo 600 khung hình trên video Hà Nội CC0; không có nhãn để đánh giá định lượng video.
+\end{itemize}
+\end{frame}
+
 \begin{frame}{Kết luận}
 \begin{itemize}
 \item Chọn YOLOv8s 1280 khi ưu tiên AP chung và AP nhỏ trên validation v2.

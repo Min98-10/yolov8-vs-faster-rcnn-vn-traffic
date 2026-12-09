@@ -1,0 +1,6 @@
+{
+  "items": 600,
+  "mean_ms": 68.91908350031977,
+  "fps": 14.509769271603272,
+  "timing": "Per item: prediction and CPU output; video also includes drawing and encoding. Excludes image/video reading and warmup; first item included."
+}

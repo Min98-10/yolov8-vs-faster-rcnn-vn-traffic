@@ -1,5 +1,6 @@
 ﻿# Local environments, datasets, model weights and generated artifacts
 .venv/
+.tools/
 __pycache__/
 *.py[cod]
 data/

@@ -1,0 +1,54 @@
+{
+  "annotations": "datasets\\vn_signs_split_v2_reviewed\\annotations\\val.json",
+  "predictions": "experiments\\theanh_epoch6\\baseline\\predictions.json",
+  "metrics": {
+    "AP50_95": 0.37708994710289945,
+    "AP50": 0.6229022024693242,
+    "AP75": 0.40422094596815084,
+    "AP_small": 0.3210269787318057,
+    "AP_medium": 0.6275251411227105,
+    "AP_large": 0.5005149602872375,
+    "AR_1": 0.33270386820629877,
+    "AR_10": 0.44581256376039996,
+    "AR_100": 0.44609701382361105,
+    "AR_small": 0.4009949629247818,
+    "AR_medium": 0.6607651985614134,
+    "AR_large": 0.535
+  },
+  "per_class": {
+    "1": {
+      "name": "C\u1ea5m ng\u01b0\u1ee3c chi\u1ec1u",
+      "AP50_95": 0.39767854720811857
+    },
+    "2": {
+      "name": "C\u1ea5m d\u1eebng v\u00e0 \u0111\u1ed7",
+      "AP50_95": 0.4541463567547501
+    },
+    "3": {
+      "name": "C\u1ea5m r\u1ebd",
+      "AP50_95": 0.320193086032452
+    },
+    "4": {
+      "name": "Gi\u1edbi h\u1ea1n t\u1ed1c \u0111\u1ed9",
+      "AP50_95": 0.44625077948843295
+    },
+    "5": {
+      "name": "C\u1ea5m c\u00f2n l\u1ea1i",
+      "AP50_95": 0.28819866035384206
+    },
+    "6": {
+      "name": "Nguy hi\u1ec3m",
+      "AP50_95": 0.3715740178626193
+    },
+    "7": {
+      "name": "Hi\u1ec7u l\u1ec7nh",
+      "AP50_95": 0.36158818202008125
+    }
+  },
+  "iou_thresholds": "0.50:0.05:0.95",
+  "max_detections": [
+    1,
+    10,
+    100
+  ]
+}

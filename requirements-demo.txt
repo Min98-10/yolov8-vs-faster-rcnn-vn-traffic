@@ -1,0 +1,4 @@
+# Install matching PyTorch and torchvision builds separately before these packages.
+ultralytics==8.4.220
+pycocotools
+opencv-python
