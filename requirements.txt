@@ -1,0 +1,11 @@
+kagglehub>=0.4.3
+matplotlib
+numpy
+Pillow
+pycocotools
+PyYAML
+tensorboard
+torch
+torchvision
+tqdm
+ultralytics

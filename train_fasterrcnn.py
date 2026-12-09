@@ -9,8 +9,6 @@ from torch.utils.data import Dataset, DataLoader
 from torchvision.transforms import functional as TF
 from torchvision.models.detection import fasterrcnn_resnet50_fpn, FasterRCNN_ResNet50_FPN_Weights
 from torchvision.models.detection.faster_rcnn import FastRCNNPredictor
-from pycocotools.coco import COCO
-from pycocotools.cocoeval import COCOeval
 
 ROOT=Path(__file__).resolve().parent
 DATA=ROOT/'datasets/vn_signs_split_v2_reviewed'
@@ -35,6 +33,14 @@ class TrafficDataset(Dataset):
 def collate(batch): return tuple(zip(*batch))
 
 def evaluate(model, dataset, device, batch_size, workers, prediction_path):
+    try:
+        from pycocotools.coco import COCO
+        from pycocotools.cocoeval import COCOeval
+    except ImportError as error:
+        raise RuntimeError(
+            "Faster R-CNN evaluation requires pycocotools. "
+            "Install it with: python -m pip install pycocotools"
+        ) from error
     gt=COCO(); gt.dataset=dict(dataset.data); gt.dataset.setdefault('info',{}); gt.createIndex()
     loader=DataLoader(dataset,batch_size=batch_size,shuffle=False,num_workers=workers,collate_fn=collate)
     model.eval(); predictions=[]

@@ -1,0 +1,108 @@
+\documentclass[aspectratio=169]{beamer}
+\usepackage{fontspec}
+\setsansfont{Arial}
+\usepackage{booktabs}
+\usetheme{Boadilla}
+\setbeamertemplate{navigation symbols}{}
+\definecolor{navy}{HTML}{12364F}
+\usecolortheme[named=navy]{structure}
+\title[Biển báo giao thông]{Phát hiện biển báo giao thông Việt Nam}
+\subtitle{So sánh YOLOv8s và Faster R-CNN trên ZA Traffic 2020}
+\author[Nhóm đề tài 1]{Phạm Văn Minh \and Hoàng Tuấn Anh \and Vũ Thế Anh}
+\institute{Môn Học Sâu}
+\date{}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+
+\begin{frame}{Bài toán}
+\begin{itemize}
+\item Đầu vào là ảnh RGB từ camera hành trình.
+\item Đầu ra gồm hộp giới hạn, nhóm biển và độ tin cậy.
+\item 8.656 trong 11.000 hộp gốc có diện tích dưới $32^2$ pixel.
+\item Mục tiêu là so sánh AP tổng thể và kiểm tra riêng hiệu năng trên biển nhỏ.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Chuẩn bị dữ liệu}
+\begin{itemize}
+\item 4.500 ảnh gốc, 38 tuyến đường, 7 lớp.
+\item Loại 170 hộp trùng hoàn toàn, rà 16 nhóm ảnh trùng byte và loại 31 ảnh.
+\item v2 chia theo tuyến để hạn chế ảnh cùng tuyến lọt vào các tập khác nhau.
+\end{itemize}
+\medskip
+\centering
+\begin{tabular}{lrrr}
+\toprule Tập & Train & Validation & Test\\
+\midrule
+Ảnh & 3573 & 441 & 455\\
+Hộp & 8521 & 1017 & 1211\\
+Tuyến & 30 & 4 & 4\\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Hai detector}
+\begin{block}{YOLOv8s, một giai đoạn}
+Ảnh $\rightarrow$ backbone và neck $\rightarrow$ đầu phát hiện $\rightarrow$ NMS
+\end{block}
+\begin{block}{Faster R-CNN, hai giai đoạn}
+Ảnh $\rightarrow$ ResNet50-FPN $\rightarrow$ RPN $\rightarrow$ RoI Align $\rightarrow$ đầu RoI $\rightarrow$ NMS
+\end{block}
+Hai họ mô hình dùng trọng số COCO. Nhóm viết quy trình chuẩn bị dữ liệu, huấn luyện và đánh giá.
+\end{frame}
+
+\begin{frame}{Giao thức đánh giá}
+\begin{itemize}
+\item 441 ảnh validation v2, COCOeval và tối đa 100 hộp dự đoán mỗi ảnh.
+\item AP50 dùng IoU 0,50. AP50:95 lấy trung bình trên 10 ngưỡng IoU.
+\item YOLO so sánh đầu vào 640 và 1280. Cấu hình 1280 giảm batch từ 8 xuống 4 sau epoch 2.
+\item Faster R-CNN dùng cạnh ngắn tối thiểu 800, cạnh dài tối đa 1333. Hai họ dùng ngưỡng NMS khác nhau.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Kết quả trên validation v2}
+\centering
+\begin{tabular}{lrrrrr}
+\toprule Mô hình & AP50 & AP50:95 & AP nhỏ & AP vừa & AP lớn\\
+\midrule YOLOv8s 640 & 52,02 & 31,52 & 25,14 & 61,03 & 67,16\\
+YOLOv8s 1280 & \textbf{69,72} & \textbf{45,94} & \textbf{42,67} & 62,51 & 68,51\\
+Faster R-CNN & 63,01 & 39,10 & 33,64 & 63,05 & \textbf{73,75}\\
+\bottomrule
+\end{tabular}
+\medskip
+
+AP tính theo phần trăm. Nguồn là các số liệu COCOeval đã lưu.
+\end{frame}
+
+\begin{frame}{Biển nhỏ và chi phí suy luận}
+\begin{itemize}
+\item YOLO 1280 cao hơn YOLO 640 khoảng 17,53 điểm AP nhỏ và 14,42 điểm AP50:95.
+\item Thay đổi batch đi cùng thay đổi độ phân giải. Cần giữ cấu hình huấn luyện cố định để đo riêng ảnh hưởng của độ phân giải.
+\item Trên 50 ảnh RTX 3060, YOLO 1280 đạt 39,97 ms/ảnh và Faster R-CNN đạt 88,92 ms/ảnh. Phép đo gồm đọc ảnh đến đầu ra CPU.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Rà soát nhãn và giới hạn}
+\begin{itemize}
+\item Xem thủ công 28 ảnh validation với bốn ảnh mỗi lớp.
+\item Một số biển quá nhỏ để đọc. Nhật ký ảnh trùng ghi bất đồng lớp giữa biển giới hạn tốc độ và nhóm cấm còn lại.
+\item Validation đã dùng để chọn checkpoint. Một phần test đã được xem khi phát triển.
+\item Ở confidence từ 0,25 và IoU từ 0,50, YOLO 1280 bắt thêm 195 biển nhỏ so với các hộp YOLO 640 bắt được. YOLO 640 bắt riêng 24 và cả hai bỏ sót 262 hộp.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Demo ảnh camera hành trình}
+\centering
+\includegraphics[width=.88\linewidth,height=.56\textheight,keepaspectratio]{demo_1000.jpg}
+
+\small Ảnh 1000.png với checkpoint bảy lớp clean090. Demo xuất hộp, nhãn và độ tin cậy.
+\end{frame}
+
+\begin{frame}{Kết luận}
+\begin{itemize}
+\item Chọn YOLOv8s 1280 khi ưu tiên AP chung và AP nhỏ trên validation v2.
+\item Faster R-CNN đạt AP cao nhất ở nhóm biển lớn.
+\item Hướng tiếp theo gồm khôi phục đầu ra v2, phân tích lỗi theo lớp và thử chia lát trên cùng điều kiện đánh giá.
+\end{itemize}
+\end{frame}
+\end{document}

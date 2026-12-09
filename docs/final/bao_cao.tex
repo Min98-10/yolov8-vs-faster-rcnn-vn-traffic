@@ -1,0 +1,114 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[final]{acl}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{graphicx,booktabs}
+\title{Phát hiện biển báo giao thông Việt Nam bằng YOLOv8s và Faster R-CNN}
+\author{\begin{tabular}{c}
+Phạm Văn Minh (24022411) \quad Hoàng Tuấn Anh (24022249) \quad Vũ Thế Anh (24022261)
+\end{tabular}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Biển báo trong ảnh camera hành trình thường chiếm ít pixel, khiến việc phát hiện và phân loại trở nên khó khăn. Nghiên cứu này khảo sát ba cấu hình phát hiện bảy nhóm biển báo giao thông Việt Nam trên bộ ZA Traffic 2020 gồm YOLOv8s ở kích thước đầu vào 640 và 1280 pixel, cùng Faster R-CNN với backbone ResNet50-FPN. Sau khi loại hộp trùng hoàn toàn và rà soát ảnh trùng byte, nhóm giữ lại 4.469 ảnh và chia theo mã tuyến đường. Trên 441 ảnh validation, YOLOv8s 1280 đạt AP50 69,72\%, AP50:95 45,94\% và AP biển nhỏ 42,67\%. So với YOLOv8s 640, AP biển nhỏ tăng 17,53 điểm phần trăm. Faster R-CNN đạt AP lớn 73,75\%, cao nhất trong ba cấu hình. Trong phép đo trên RTX 3060, thời gian trung bình của YOLOv8s 1280 và Faster R-CNN lần lượt là 39,97 và 88,92 ms/ảnh. Khác biệt về batch, cấu hình suy luận và việc dùng validation để chọn checkpoint giới hạn cách diễn giải kết quả.
+\end{abstract}
+
+\section{Giới thiệu}
+Đầu vào là ảnh RGB từ camera hành trình. Đầu ra là danh sách hộp giới hạn theo tọa độ ảnh, nhãn một trong bảy nhóm biển báo và độ tin cậy. Các biển nhỏ, bị che khuất và phân bố lớp lệch khiến AP tổng thể có thể che đi khác biệt giữa các nhóm kích thước. Nhóm chuẩn bị nhãn COCO và YOLO, chia dữ liệu theo tuyến rồi đo AP chung và AP theo diện tích hộp dưới cùng giao thức.
+
+\section{Nghiên cứu liên quan}
+\citet{redmon2015yolo} đặt nền tảng cho họ YOLO bằng cách dự đoán vị trí và lớp trong một lần truyền thuận. \citet{ren2015fasterrcnn} đưa mạng đề xuất vùng vào detector hai giai đoạn. \citet{akyon2022sahi} khảo sát chia lát ảnh để tăng kích thước biểu kiến của vật thể nhỏ khi suy luận. Hướng chia lát làm cơ sở cho thí nghiệm tiếp theo.
+
+\section{Phương pháp}
+\paragraph{YOLOv8s.}
+Nhóm fine-tune trọng số pretrained COCO bằng Ultralytics. Backbone trích đặc trưng, neck kết hợp các mức đặc trưng và detection head dự đoán hộp và lớp. Hàm mục tiêu kết hợp mất mát hồi quy hộp dựa trên IoU, mất mát phân loại và Distribution Focal Loss cho phân phối khoảng cách đến cạnh hộp. NMS lọc các hộp chồng lấn.
+
+\paragraph{Faster R-CNN.}
+Nhóm dùng torchvision với trọng số COCO. ResNet50-FPN cung cấp đặc trưng đa tỉ lệ. RPN chấm điểm vùng có vật thể và hồi quy đề xuất. RoI Align lấy đặc trưng từng vùng, sau đó đầu RoI dự đoán lớp và hiệu chỉnh hộp. Nhóm thay bộ dự đoán thành tám đầu ra lớp gồm bảy nhóm biển và nền. Hàm mất mát cộng các thành phần objectness và hồi quy ở RPN với phân loại và hồi quy ở đầu RoI.
+
+\begin{figure}[t]
+\centering\small
+\fbox{\begin{minipage}{0.91\columnwidth}
+\textbf{YOLOv8s}\\
+Ảnh $\rightarrow$ backbone và neck $\rightarrow$ detection head\\
+$\rightarrow$ NMS $\rightarrow$ hộp, lớp, điểm\\[3pt]
+\textbf{Faster R-CNN}\\
+Ảnh $\rightarrow$ ResNet50-FPN $\rightarrow$ RPN\\
+$\rightarrow$ RoI Align $\rightarrow$ đầu RoI $\rightarrow$ NMS
+\end{minipage}}
+\caption{Luồng suy luận của hai detector.}
+\end{figure}
+
+Nhóm viết mã chia dữ liệu, xử lý ảnh trùng, chuyển nhãn, huấn luyện Faster R-CNN, xuất dự đoán COCO và tổng hợp chỉ số. Kiến trúc và hàm mất mát dùng triển khai của Ultralytics và torchvision. Phép tính AP dùng pycocotools.
+
+\section{Thực nghiệm}
+\subsection{Dữ liệu và chia tập}
+Bộ gốc gồm 4.500 ảnh, 11.000 hộp và 38 tuyến. Trong đó 8.656 hộp có diện tích dưới $32^2$ pixel. Script \texttt{prepare\_split.py} loại 170 hộp trùng hoàn toàn và tìm phương án chia theo tuyến bằng seed 42, cân nhắc tỉ lệ ảnh và lớp. Phiên bản v2 loại tiếp 31 ảnh ở 16 nhóm trùng byte và xử lý một trường hợp hộp chồng trên cùng biển. Danh sách ảnh tái tạo khớp manifest đã lưu. Kiểm tra tự động đối chiếu kích thước ảnh, ID ảnh và tuyến, biên hộp, tọa độ và lớp giữa hai định dạng nhãn.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Tập & Ảnh & Hộp & Tuyến\\
+\midrule
+Train & 3573 & 8521 & 30\\
+Validation & 441 & 1017 & 4\\
+Test & 455 & 1211 & 4\\
+\bottomrule
+\end{tabular}
+\caption{Phân chia dữ liệu v2 theo tuyến.}
+\end{table}
+
+Các lớp gồm cấm ngược chiều, cấm dừng và đỗ, cấm rẽ, giới hạn tốc độ, cấm còn lại, nguy hiểm và hiệu lệnh. Trên train, lớp nguy hiểm có 2.279 hộp, gần gấp năm lần lớp cấm rẽ với 456 hộp.
+
+\subsection{Cấu hình và đánh giá}
+Hai cấu hình YOLO đặt tối đa 100 epoch, patience 20, seed 42 và tắt lật ngang. YOLO 640 dùng batch 8. YOLO 1280 giảm batch từ 8 xuống 4 sau epoch 2 do hết bộ nhớ. Faster R-CNN dùng 20 epoch, batch 2 và SGD với learning rate 0,005, momentum 0,9, weight decay 0,0005. Learning rate nhân 0,1 tại epoch 12 và 17. Checkpoint đánh giá của Faster R-CNN và YOLO 1280 lần lượt ở epoch 18 và 55. Hồ sơ ghi môi trường Python 3.13, PyTorch 2.11.0+cu128 và Ultralytics 8.4.220, nhưng thiếu thông tin phần cứng và tổng thời gian của từng lần train YOLO.
+
+Nhật ký Faster R-CNN ghi tổng thời gian khoảng 3 giờ 29 phút cho 20 epoch, gồm bước validation và lưu kết quả theo epoch.
+
+COCOeval tính AP50 tại IoU 0,50 và AP50:95 trung bình trên mười ngưỡng IoU từ 0,50 đến 0,95. AP nhỏ dùng nhóm diện tích dưới $32^2$ pixel. Các cấu hình dùng ngưỡng điểm 0,001 và tối đa 100 dự đoán mỗi ảnh. NMS IoU là 0,7 với YOLO và 0,5 với Faster R-CNN. Faster R-CNN đặt cạnh ngắn tối thiểu 800 và cạnh dài tối đa 1333 pixel.
+
+\begin{table*}[t]
+\centering
+\begin{tabular}{lrrrrr}
+\toprule
+Mô hình & AP50 & AP50:95 & AP nhỏ & AP vừa & AP lớn\\
+\midrule
+YOLOv8s 640 & 52,02 & 31,52 & 25,14 & 61,03 & 67,16\\
+YOLOv8s 1280 & \textbf{69,72} & \textbf{45,94} & \textbf{42,67} & 62,51 & 68,51\\
+Faster R-CNN & 63,01 & 39,10 & 33,64 & \textbf{63,05} & \textbf{73,75}\\
+\bottomrule
+\end{tabular}
+\caption{COCO AP (\%) trên 441 ảnh validation v2. Nguồn là các JSON trong \texttt{ket\_qua\_v2}.}
+\label{tab:ap}
+\end{table*}
+
+\section{Phân tích}
+\paragraph{Độ phân giải và biển nhỏ.}
+Bảng~\ref{tab:ap} cho thấy YOLO 1280 tăng 14,42 điểm AP50:95 và 17,53 điểm AP nhỏ so với YOLO 640, tính từ giá trị đã làm tròn. Đầu vào lớn hơn có thể giữ thêm chi tiết của biển nhỏ. Batch thay đổi cùng độ phân giải nên cần giữ batch và lịch huấn luyện cố định để đo riêng tác động của kích thước ảnh. So với Faster R-CNN, YOLO 1280 cao hơn 9,03 điểm AP nhỏ. Faster R-CNN cao hơn 5,24 điểm AP lớn.
+
+\paragraph{Thời gian suy luận.}
+Phép đo trên 50 ảnh validation, RTX 3060, batch 1 và 10 lượt làm nóng ghi nhận 39,97 ms/ảnh với YOLO 1280 và 88,92 ms/ảnh với Faster R-CNN. Thời gian đo từ đọc ảnh đến đầu ra CPU, gồm tiền xử lý, suy luận và NMS. Công đoạn vẽ, ghi ảnh và giải mã video nằm ngoài phép đo.
+
+\paragraph{Rà soát nhãn.}
+Mẫu thủ công gồm 28 ảnh validation, bốn ảnh mỗi lớp, với hộp diện tích 150--1.023 pixel vuông. Cả 28 hộp nằm trên vật thể có dạng biển báo. Các ảnh 8120, 12207 và 12424 cho thấy biển 60 ở lớp giới hạn tốc độ. Các ảnh 11106 và 8317 cho thấy biển hạn chế chiều cao trong nhóm cấm còn lại. Một số ký hiệu quá nhỏ để xác nhận bằng mắt. Nhật ký ảnh trùng ghi nhận bất đồng lớp tốc độ và cấm còn lại ở nhóm 7 và 8, cùng các hộp lớp nguy hiểm chồng lên một biển ở nhóm 11.
+
+\paragraph{Phân tích lỗi mô hình.}
+Kết quả phân tích lưu trong kho dùng confidence ít nhất 0,25 và IoU ít nhất 0,50, ghép một-một với hộp thật cùng lớp. Trong 826 hộp nhỏ, YOLO 1280 phát hiện 540, YOLO 640 phát hiện 369 và Faster R-CNN phát hiện 509. YOLO 1280 phát hiện thêm 195 hộp nhỏ mà YOLO 640 bỏ sót, còn YOLO 640 phát hiện riêng 24 hộp. Hai cấu hình cùng bỏ sót 262 hộp. Các nhóm lỗi do quy tắc ghép xác định và cần đối chiếu hình ảnh để xác nhận nguyên nhân.
+
+Bảng AP theo lớp tính từ toàn bộ dự đoán lưu cho thấy mức tăng AP50:95 lớn nhất của YOLO 1280 so với YOLO 640 là khoảng 19,16 điểm ở nhóm cấm còn lại. Kho lưu CSV, hình minh họa lỗi và cấu hình của phép đối chiếu. Demo chạy với checkpoint bảy lớp \texttt{clean090} từ một lần huấn luyện trước.
+
+\section{Kết luận}
+YOLOv8s 1280 đạt AP tổng thể và AP nhỏ cao nhất trên validation v2, còn Faster R-CNN dẫn đầu ở nhóm biển lớn. Kết quả cho thấy giá trị của việc báo cáo AP theo kích thước. Thí nghiệm tiếp theo cần kiểm soát batch khi đổi độ phân giải và đối chiếu AP từng lớp khi khảo sát lấy mẫu cân bằng hoặc chia lát.
+
+\section*{Limitations}
+Validation được dùng để chọn checkpoint. Một số ảnh test đã được xem khi rà nhãn và tập test từng được dùng đánh giá trong quá trình phát triển. So khớp ảnh trùng byte và mẫu thủ công nhỏ có thể bỏ qua ảnh gần trùng, nhãn sai hoặc thiếu. Các quyết định giữ ảnh ở 16 nhóm còn ở trạng thái đề xuất. Khác biệt cấu hình đầu vào và NMS giới hạn khả năng quy nguyên nhân cho kiến trúc. Phép đo tốc độ dựa trên một lần đo ảnh tĩnh. Hồ sơ thiếu checkpoint và prediction v2 để chạy lại đầy đủ các AP đã lưu.
+
+\section*{Đóng góp của thành viên}
+Theo phân công trong milestone, Phạm Văn Minh phụ trách dữ liệu và mô hình, Hoàng Tuấn Anh phụ trách khảo sát mất cân bằng lớp và có nhật ký rà soát nhãn, Vũ Thế Anh phụ trách khảo sát chia lát và video. Nhóm cần xác nhận phần việc thực tế và tỉ lệ đóng góp của từng thành viên trước khi nộp.
+
+\section*{Khai báo sử dụng AI}
+ChatGPT/Codex hỗ trợ rà soát mã nguồn, kiểm tra dữ liệu, kiểm thử cục bộ, tổng hợp kết quả và soạn báo cáo, slide. Nhóm kiểm tra nhận định, tài liệu tham khảo và thông tin đóng góp trước khi nộp.
+
+\bibliography{../tai_lieu_tham_khao/references}
+\end{document}

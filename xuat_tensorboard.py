@@ -6,8 +6,14 @@ try:
 except ImportError:
  raise SystemExit('Install TensorBoard: python -m pip install tensorboard')
 root=Path(__file__).resolve().parent
-runs=[('yolo640',root/'experiments/Y1_v2_yolov8s_640-2/results.csv'),('yolo1280',root/'experiments/Y2_v2_yolov8s_1280/results.csv'),('fasterrcnn',root/'experiments/F1_fasterrcnn_v2/metrics.jsonl')]
-for name,path in runs:
+runs=[
+ ('yolo640', 'Y1_v2_yolov8s_640-2/results.csv', 'yolo640_results.csv'),
+ ('yolo1280', 'Y2_v2_yolov8s_1280/results.csv', 'yolo1280_results.csv'),
+ ('fasterrcnn', 'F1_fasterrcnn_v2/metrics.jsonl', 'fasterrcnn_metrics.jsonl'),
+]
+for name,live,archived in runs:
+ path=root/'experiments'/live
+ if not path.is_file(): path=root/'ket_qua_v2'/archived
  if not path.is_file(): print('Missing:',path); continue
  writer=SummaryWriter(log_dir=str(root/'tensorboard_logs'/name))
  if path.suffix=='.csv':

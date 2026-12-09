@@ -134,7 +134,7 @@ vn-traffic-sign-detection/
 ├── inspect_data.py                # Xem cấu trúc JSON gốc
 ├── check_labels.py                # Vẽ nhãn lên 5 ảnh
 ├── train_yolov8.py                # Huấn luyện YOLOv8s
-├── main.py                       # File Python mẫu, không dùng để train
+├── main.py                       # Demo ảnh: xuất hộp, lớp, độ tin cậy
 ├── .venv/                        # Môi trường Python cục bộ
 ├── data/raw/traffic_train/
 │   ├── images/                   # Ảnh gốc
@@ -170,3 +170,26 @@ Phần dưới mô tả thí nghiệm cục bộ bổ sung; hướng dẫn phía
 - `ket_qua_v2/` lưu số liệu và cấu hình đã công bố, không chứa trọng số. Các file có đường dẫn tuyệt đối là dữ liệu lịch sử, không phải đường dẫn di động.
 
 So sánh trên validation bằng COCOeval: YOLOv8s 1280 mAP50 69,72%, mAP50:95 45,94%, AP nhỏ 42,67%; Faster R-CNN lần lượt 63,01%, 39,10%, 33,64%. Hai mô hình dùng đầu vào và NMS khác nhau. Validation được dùng chọn mô hình; một số ảnh test cũng đã được xem và test đã được đánh giá trước đây, cần ghi rõ khi báo cáo. Kết quả so sánh nằm trong `ket_qua_v2/bao_cao_so_sanh_validation.md`.
+
+### Tạo lại split, bảng kết quả và demo
+
+Từ thư mục chứa README, với môi trường Python đã kích hoạt và dữ liệu gốc ở vị trí mô tả bên trên:
+
+```powershell
+python -m pip install -r requirements.txt
+python prepare_split.py
+python tao_split_v2_reviewed.py
+python kiem_tra_v2.py
+python bang_ket_qua.py
+python main.py data/raw/traffic_train/images/1000.png --output experiments/demo/1000.jpg
+```
+
+Chỉ chạy hai lệnh tạo split khi thư mục đích chưa tồn tại. `bang_ket_qua.py` dựng lại bảng từ ba JSON COCOeval đã lưu. Để tính lại metric từ dự đoán, dùng `danh_gia_coco.py --annotations datasets/vn_signs_split_v2_reviewed/annotations/val.json --predictions <file-COCO-JSON> --output <file-metrics-JSON>` với cặp file cùng thí nghiệm.
+
+Demo dùng checkpoint bảy lớp `clean090` và có thể nhận checkpoint khác qua `--weights`. Checkpoint demo thuộc một lần huấn luyện trước thí nghiệm v2. Đầu ra JSON dùng tọa độ pixel `[x1, y1, x2, y2]`. Ảnh có hộp được tạo khi truyền `--output`.
+
+Chạy `python xuat_tensorboard.py` để dựng TensorBoard từ các số liệu theo epoch, rồi mở bằng `tensorboard --logdir tensorboard_logs`. Các log tái dựng lấy dữ liệu từ `ket_qua_v2/` khi thiếu file trong `experiments/`.
+
+Mã nguồn báo cáo và slide nằm trong `docs/final/`. Biên dịch tại thư mục đó bằng `latexmk -xelatex bao_cao.tex slide.tex` hoặc chạy `tectonic bao_cao.tex` và `tectonic slide.tex`. Báo cáo dùng [mẫu ACL chính thức](https://github.com/acl-org/acl-style-files) với BibTeX. Khi có mã nhóm và tỉ lệ đóng góp đã xác nhận, cập nhật mục đóng góp, biên dịch lại và đặt tên PDF nộp theo mẫu `NhomXX_DeTai01.pdf`.
+
+Phân bổ 11 phút trình bày theo thứ tự slide: giới thiệu nhóm 30 giây, bài toán 1 phút, dữ liệu 1 phút 15 giây, hai detector 1 phút 30 giây, giao thức 1 phút, bảng kết quả 1 phút 15 giây, biển nhỏ và tốc độ 1 phút, rà soát và giới hạn 1 phút 15 giây, demo 1 phút 30 giây, kết luận 45 giây.

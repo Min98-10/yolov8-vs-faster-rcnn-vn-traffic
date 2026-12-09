@@ -24,7 +24,19 @@ def main():
     result=gt.loadRes(predictions); evaluator=COCOeval(gt,result,'bbox'); evaluator.evaluate(); evaluator.accumulate(); evaluator.summarize()
     names=['AP50_95','AP50','AP75','AP_small','AP_medium','AP_large','AR_1','AR_10','AR_100','AR_small','AR_medium','AR_large']
     metrics={name:(float(value) if value>=0 else None) for name,value in zip(names,evaluator.stats)}
-    payload={'annotations':str(args.annotations),'predictions':str(args.predictions),'metrics':metrics,'iou_thresholds':'0.50:0.05:0.95','max_detections':[1,10,100]}
+    # COCOeval precision axes are IoU, recall, category, area, max detections.
+    all_area = evaluator.params.areaRngLbl.index('all')
+    max_detections = evaluator.params.maxDets.index(100)
+    precision = evaluator.eval['precision'][:, :, :, all_area, max_detections]
+    per_class = {}
+    for index, category_id in enumerate(evaluator.params.catIds):
+        values = precision[:, :, index]
+        valid = values[values >= 0]
+        per_class[int(category_id)] = {
+            'name': gt.cats[category_id]['name'],
+            'AP50_95': float(valid.mean()) if valid.size else None,
+        }
+    payload={'annotations':str(args.annotations),'predictions':str(args.predictions),'metrics':metrics,'per_class':per_class,'iou_thresholds':'0.50:0.05:0.95','max_detections':[1,10,100]}
     args.output.parent.mkdir(parents=True,exist_ok=True); args.output.write_text(json.dumps(payload,indent=2),encoding='utf-8')
     print('Metrics saved:',args.output)
 if __name__=='__main__': main()
