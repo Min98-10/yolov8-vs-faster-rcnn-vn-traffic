@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 import torch
-from torch.utils.data import Dataset, DataLoader
+from torch.utils.data import Dataset, DataLoader, WeightedRandomSampler
 from torchvision.transforms import functional as TF
 from torchvision.models.detection import fasterrcnn_resnet50_fpn, FasterRCNN_ResNet50_FPN_Weights
 from torchvision.models.detection.faster_rcnn import FastRCNNPredictor
@@ -62,6 +62,7 @@ def main():
     parser.add_argument('--lr',type=float,default=.005); parser.add_argument('--seed',type=int,default=42); parser.add_argument('--device',default='cuda')
     parser.add_argument('--limit-train',type=int); parser.add_argument('--limit-val',type=int); parser.add_argument('--output',type=Path,default=ROOT/'experiments/F1_fasterrcnn_v2')
     parser.add_argument('--resume',type=Path); parser.add_argument('--no-pretrained',action='store_true',help='Only for smoke testing; not a baseline')
+    parser.add_argument('--balance-train',action='store_true',help='Sample train images using inverse class frequency; validation stays unchanged')
     args=parser.parse_args(); random.seed(args.seed); np.random.seed(args.seed); torch.manual_seed(args.seed); torch.cuda.manual_seed_all(args.seed)
     if args.device.startswith('cuda') and not torch.cuda.is_available(): raise SystemExit('CUDA unavailable')
     device=torch.device(args.device)
@@ -79,7 +80,17 @@ def main():
         ckpt=torch.load(args.resume,map_location='cpu',weights_only=False); model.load_state_dict(ckpt['model']); optimizer.load_state_dict(ckpt['optimizer']); scheduler.load_state_dict(ckpt['scheduler']); start=ckpt['epoch']; best=ckpt['best_ap']; random.setstate(ckpt['python_rng']); np.random.set_state(ckpt['numpy_rng']); torch.set_rng_state(ckpt['torch_rng']); torch.cuda.set_rng_state_all(ckpt['cuda_rng']); generator.set_state(ckpt['loader_rng'])
     config={k:str(v) if isinstance(v,Path) else v for k,v in vars(args).items()}; config.update(train_images=len(train),val_images=len(val),torch=torch.__version__,torchvision=__import__('torchvision').__version__)
     (args.output/'config.json').write_text(json.dumps(config,indent=2),encoding='utf8')
-    loader=DataLoader(train,batch_size=args.batch,shuffle=True,num_workers=args.workers,collate_fn=collate,generator=generator)
+    sampler=None
+    if args.balance_train:
+        counts=defaultdict(int)
+        for im in train.images:
+            for label in {a['category_id'] for a in train.anns[im['id']]}:
+                counts[label]+=1
+        weights=[max((1/counts[a['category_id']] for a in train.anns[im['id']]),default=1/len(train))
+                 for im in train.images]
+        sampler=WeightedRandomSampler(weights,num_samples=len(train),replacement=True,generator=generator)
+        (args.output/'sampling.json').write_text(json.dumps({'image_class_counts':counts,'weights':'max inverse number of train images containing each class','seed':args.seed,'samples_per_epoch':len(train)},indent=2),encoding='utf8')
+    loader=DataLoader(train,batch_size=args.batch,shuffle=sampler is None,sampler=sampler,num_workers=args.workers,collate_fn=collate,generator=generator)
     for epoch in range(start,args.epochs):
         begin=time.time(); model.train(); total=0
         for step,(images,targets) in enumerate(loader,1):
