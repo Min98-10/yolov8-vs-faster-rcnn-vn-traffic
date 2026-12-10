@@ -1,0 +1,60 @@
+{
+  "640": {
+    "path": "experiments\\ablation_study_v2\\logs\\yolo640\\weights\\best.pt",
+    "sha256": "5b721a9f88c977b7e9e71c45351efc43e5cfe4d56172f5b372b2c202d0890dbc",
+    "checkpoint_epoch_zero_based": -1,
+    "num_classes": 7,
+    "ultralytics_version": "8.4.220",
+    "train_args": {
+      "imgsz": 640,
+      "batch": 4,
+      "epochs": 100,
+      "seed": 42,
+      "optimizer": "AdamW",
+      "lr0": 0.000909,
+      "lrf": 0.01,
+      "momentum": 0.9,
+      "weight_decay": 0.0005,
+      "workers": 4,
+      "amp": true,
+      "patience": 20,
+      "fliplr": 0.0,
+      "mosaic": 1.0,
+      "scale": 0.5,
+      "translate": 0.1,
+      "nbs": 64,
+      "data": "C:\\trafic\\vn-traffic-sign-detection\\datasets\\vn_signs_split_v2_reviewed\\data.yaml",
+      "model": "C:\\trafic\\vn-traffic-sign-detection\\yolov8s.pt"
+    },
+    "checkpoint_source_note": "batch-4 run; 640 best epoch metadata stripped; validation metrics match epoch 90. 1280 best epoch 83."
+  },
+  "1280": {
+    "path": "experiments\\ablation_study_v2\\results\\yolo1280_colab\\best_resume.pt",
+    "sha256": "2a90a18e59628e830371203f30d05bfc543be30bbafdaa71c7e41a39bd2fde53",
+    "checkpoint_epoch_zero_based": 82,
+    "num_classes": 7,
+    "ultralytics_version": "8.4.220",
+    "train_args": {
+      "imgsz": 1280,
+      "batch": 4,
+      "epochs": 100,
+      "seed": 42,
+      "optimizer": "AdamW",
+      "lr0": 0.000909,
+      "lrf": 0.01,
+      "momentum": 0.9,
+      "weight_decay": 0.0005,
+      "workers": 2,
+      "amp": true,
+      "patience": 20,
+      "fliplr": 0.0,
+      "mosaic": 1.0,
+      "scale": 0.5,
+      "translate": 0.1,
+      "nbs": 64,
+      "data": "/content/traffic_data/vn_signs_split_v2_reviewed/data.yaml",
+      "model": "/content/yolo1280_hf/run/weights/last.pt"
+    },
+    "checkpoint_source_note": "batch-4 run; 640 best epoch metadata stripped; validation metrics match epoch 90. 1280 best epoch 83."
+  }
+}

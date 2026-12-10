@@ -1,0 +1,22 @@
+﻿metric,delta,unit
+AP50,19.213187611114122,percentage points
+AP75,19.297970902601612,percentage points
+AP5095,15.529853369075319,percentage points
+AP_small,17.836606085968103,percentage points
+AP_medium,7.813920110684236,percentage points
+AP_large,1.4686468646864737,percentage points
+precision,7.319794312999295,percentage points
+recall,14.863748967795203,percentage points
+F1,13.01264945314944,percentage points
+small_recall,17.244897959183668,percentage points
+small_miss_rate,-17.244897959183668,percentage points
+TP,180,objects
+FP,-37,objects
+FN,-180,objects
+small_TP,169,objects
+small_FN,-169,objects
+inference_ms_mean,53.68675685186148,relative percent
+end_to_end_ms_mean,23.512180392775516,relative percent
+inference_fps,-34.93258492246674,relative percent
+end_to_end_fps,-19.03632525796687,relative percent
+peak_allocated_bytes,61.82875871817575,relative percent

@@ -1,0 +1,48 @@
+{
+  "input": {
+    "split": "test",
+    "test_annotations_sha256": "4a08c6f881561366149e0e4867314dca210f95dde9cde485ff77fbfe07e66a05",
+    "image_manifest_sha256": "49032df5a671d8a50b1c9be25ef38c6656e2f3e1176c0d91fdce045ce2b4aede",
+    "images": [
+      {
+        "id": 6,
+        "file_name": "6.png",
+        "width": 1622,
+        "height": 626,
+        "sha256": "d6aa13ca5c8ec7b4fabeedebe2ac60819e348ea57d53d360bff5cca5eeeff536"
+      },
+      {
+        "id": 32,
+        "file_name": "32.png",
+        "width": 1622,
+        "height": 626,
+        "sha256": "2f49b36dbfdba98d5a0ea4454ef76d2765c7fabd021ba923b9f09fad9f379c02"
+      },
+      {
+        "id": 47,
+        "file_name": "47.png",
+        "width": 1622,
+        "height": 626,
+        "sha256": "0d99002401ac3a701cedaa69784498c59289a0f7ed78caaf6f902474fa15c504"
+      }
+    ],
+    "checkpoint": "experiments\\ablation_study_v2\\logs\\yolo640\\weights\\best.pt",
+    "checkpoint_sha256": "5b721a9f88c977b7e9e71c45351efc43e5cfe4d56172f5b372b2c202d0890dbc",
+    "imgsz": 640,
+    "confidence": 0.001,
+    "nms_iou": 0.7,
+    "max_det": 100,
+    "batch": 1,
+    "device": "NVIDIA GeForce RTX 3060",
+    "precision": "fp32",
+    "torch": "2.11.0+cu128",
+    "ultralytics": "8.4.220",
+    "limit": 3
+  },
+  "completed_ids": [
+    6,
+    32,
+    47
+  ],
+  "inference_seconds_this_session": 1.963684320449829
+}

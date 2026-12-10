@@ -1,0 +1,71 @@
+﻿group,image_id,source,reason,full,crop
+both_detected,6,6.png,GT 3 group A,visual_examples\both_detected\6_000_full.jpg,visual_examples\both_detected\6_000_crop.jpg
+both_detected,32,32.png,GT 19 group A,visual_examples\both_detected\32_001_full.jpg,visual_examples\both_detected\32_001_crop.jpg
+both_detected,47,47.png,GT 26 group A,visual_examples\both_detected\47_002_full.jpg,visual_examples\both_detected\47_002_crop.jpg
+both_detected,182,182.png,GT 87 group A,visual_examples\both_detected\182_003_full.jpg,visual_examples\both_detected\182_003_crop.jpg
+both_detected,353,353.png,GT 157 group A,visual_examples\both_detected\353_004_full.jpg,visual_examples\both_detected\353_004_crop.jpg
+both_detected,361,361.png,GT 162 group A,visual_examples\both_detected\361_005_full.jpg,visual_examples\both_detected\361_005_crop.jpg
+both_detected,404,404.png,GT 189 group A,visual_examples\both_detected\404_006_full.jpg,visual_examples\both_detected\404_006_crop.jpg
+both_detected,417,417.png,GT 198 group A,visual_examples\both_detected\417_007_full.jpg,visual_examples\both_detected\417_007_crop.jpg
+both_detected,427,427.png,GT 201 group A,visual_examples\both_detected\427_008_full.jpg,visual_examples\both_detected\427_008_crop.jpg
+both_detected,457,457.png,GT 213 group A,visual_examples\both_detected\457_009_full.jpg,visual_examples\both_detected\457_009_crop.jpg
+only_640,3720,3720.png,GT 1392 group B,visual_examples\only_640\3720_010_full.jpg,visual_examples\only_640\3720_010_crop.jpg
+only_640,4275,4275.png,GT 2026 group B,visual_examples\only_640\4275_011_full.jpg,visual_examples\only_640\4275_011_crop.jpg
+only_640,4344,4344.png,GT 2145 group B,visual_examples\only_640\4344_012_full.jpg,visual_examples\only_640\4344_012_crop.jpg
+only_640,4355,4355.png,GT 2180 group B,visual_examples\only_640\4355_013_full.jpg,visual_examples\only_640\4355_013_crop.jpg
+only_640,4627,4627.png,GT 2642 group B,visual_examples\only_640\4627_014_full.jpg,visual_examples\only_640\4627_014_crop.jpg
+only_640,4629,4629.png,GT 2658 group B,visual_examples\only_640\4629_015_full.jpg,visual_examples\only_640\4629_015_crop.jpg
+only_640,4819,4819.png,GT 2969 group B,visual_examples\only_640\4819_016_full.jpg,visual_examples\only_640\4819_016_crop.jpg
+only_640,4881,4881.png,GT 3055 group B,visual_examples\only_640\4881_017_full.jpg,visual_examples\only_640\4881_017_crop.jpg
+only_640,4915,4915.png,GT 3099 group B,visual_examples\only_640\4915_018_full.jpg,visual_examples\only_640\4915_018_crop.jpg
+only_640,6816,6816.png,GT 5334 group B,visual_examples\only_640\6816_019_full.jpg,visual_examples\only_640\6816_019_crop.jpg
+only_1280,458,458.png,GT 217 group C,visual_examples\only_1280\458_020_full.jpg,visual_examples\only_1280\458_020_crop.jpg
+only_1280,629,629.png,GT 301 group C,visual_examples\only_1280\629_021_full.jpg,visual_examples\only_1280\629_021_crop.jpg
+only_1280,766,766.png,GT 359 group C,visual_examples\only_1280\766_022_full.jpg,visual_examples\only_1280\766_022_crop.jpg
+only_1280,781,781.png,GT 361 group C,visual_examples\only_1280\781_023_full.jpg,visual_examples\only_1280\781_023_crop.jpg
+only_1280,796,796.png,GT 369 group C,visual_examples\only_1280\796_024_full.jpg,visual_examples\only_1280\796_024_crop.jpg
+only_1280,829,829.png,GT 391 group C,visual_examples\only_1280\829_025_full.jpg,visual_examples\only_1280\829_025_crop.jpg
+only_1280,854,854.png,GT 407 group C,visual_examples\only_1280\854_026_full.jpg,visual_examples\only_1280\854_026_crop.jpg
+only_1280,3266,3266.png,GT 1168 group C,visual_examples\only_1280\3266_027_full.jpg,visual_examples\only_1280\3266_027_crop.jpg
+only_1280,4030,4030.png,GT 1625 group C,visual_examples\only_1280\4030_028_full.jpg,visual_examples\only_1280\4030_028_crop.jpg
+only_1280,4048,4048.png,GT 1657 group C,visual_examples\only_1280\4048_029_full.jpg,visual_examples\only_1280\4048_029_crop.jpg
+both_missed,629,629.png,GT 300 group D,visual_examples\both_missed\629_030_full.jpg,visual_examples\both_missed\629_030_crop.jpg
+both_missed,652,652.png,GT 308 group D,visual_examples\both_missed\652_031_full.jpg,visual_examples\both_missed\652_031_crop.jpg
+both_missed,3118,3118.png,GT 1111 group D,visual_examples\both_missed\3118_032_full.jpg,visual_examples\both_missed\3118_032_crop.jpg
+both_missed,3266,3266.png,GT 1167 group D,visual_examples\both_missed\3266_033_full.jpg,visual_examples\both_missed\3266_033_crop.jpg
+both_missed,3812,3812.png,GT 1442 group D,visual_examples\both_missed\3812_034_full.jpg,visual_examples\both_missed\3812_034_crop.jpg
+both_missed,4005,4005.png,GT 1574 group D,visual_examples\both_missed\4005_035_full.jpg,visual_examples\both_missed\4005_035_crop.jpg
+both_missed,4011,4011.png,GT 1582 group D,visual_examples\both_missed\4011_036_full.jpg,visual_examples\both_missed\4011_036_crop.jpg
+both_missed,4012,4012.png,GT 1583 group D,visual_examples\both_missed\4012_037_full.jpg,visual_examples\both_missed\4012_037_crop.jpg
+both_missed,4030,4030.png,GT 1617 group D,visual_examples\both_missed\4030_038_full.jpg,visual_examples\both_missed\4030_038_crop.jpg
+both_missed,4080,4080.png,GT 1706 group D,visual_examples\both_missed\4080_039_full.jpg,visual_examples\both_missed\4080_039_crop.jpg
+classification_errors,182,182.png,YOLO 640: wrong_class,visual_examples\classification_errors\182_040_full.jpg,visual_examples\classification_errors\182_040_crop.jpg
+classification_errors,234,234.png,YOLO 640: wrong_class,visual_examples\classification_errors\234_041_full.jpg,visual_examples\classification_errors\234_041_crop.jpg
+classification_errors,458,458.png,YOLO 640: wrong_class,visual_examples\classification_errors\458_042_full.jpg,visual_examples\classification_errors\458_042_crop.jpg
+classification_errors,4005,4005.png,YOLO 640: wrong_class,visual_examples\classification_errors\4005_043_full.jpg,visual_examples\classification_errors\4005_043_crop.jpg
+classification_errors,4030,4030.png,YOLO 640: wrong_class,visual_examples\classification_errors\4030_044_full.jpg,visual_examples\classification_errors\4030_044_crop.jpg
+classification_errors,4048,4048.png,YOLO 640: wrong_class,visual_examples\classification_errors\4048_045_full.jpg,visual_examples\classification_errors\4048_045_crop.jpg
+classification_errors,4079,4079.png,YOLO 640: wrong_class,visual_examples\classification_errors\4079_046_full.jpg,visual_examples\classification_errors\4079_046_crop.jpg
+classification_errors,4167,4167.png,YOLO 640: wrong_class,visual_examples\classification_errors\4167_047_full.jpg,visual_examples\classification_errors\4167_047_crop.jpg
+classification_errors,4175,4175.png,YOLO 640: wrong_class,visual_examples\classification_errors\4175_048_full.jpg,visual_examples\classification_errors\4175_048_crop.jpg
+classification_errors,4184,4184.png,YOLO 640: wrong_class,visual_examples\classification_errors\4184_049_full.jpg,visual_examples\classification_errors\4184_049_crop.jpg
+localization_errors,781,781.png,YOLO 640: localization,visual_examples\localization_errors\781_050_full.jpg,visual_examples\localization_errors\781_050_crop.jpg
+localization_errors,796,796.png,YOLO 640: localization,visual_examples\localization_errors\796_051_full.jpg,visual_examples\localization_errors\796_051_crop.jpg
+localization_errors,4289,4289.png,YOLO 640: localization,visual_examples\localization_errors\4289_052_full.jpg,visual_examples\localization_errors\4289_052_crop.jpg
+localization_errors,4344,4344.png,YOLO 640: localization,visual_examples\localization_errors\4344_053_full.jpg,visual_examples\localization_errors\4344_053_crop.jpg
+localization_errors,4559,4559.png,YOLO 640: localization,visual_examples\localization_errors\4559_054_full.jpg,visual_examples\localization_errors\4559_054_crop.jpg
+localization_errors,4660,4660.png,YOLO 640: localization,visual_examples\localization_errors\4660_055_full.jpg,visual_examples\localization_errors\4660_055_crop.jpg
+localization_errors,4743,4743.png,YOLO 640: localization,visual_examples\localization_errors\4743_056_full.jpg,visual_examples\localization_errors\4743_056_crop.jpg
+localization_errors,4824,4824.png,YOLO 640: localization,visual_examples\localization_errors\4824_057_full.jpg,visual_examples\localization_errors\4824_057_crop.jpg
+localization_errors,6053,6053.png,YOLO 640: localization,visual_examples\localization_errors\6053_058_full.jpg,visual_examples\localization_errors\6053_058_crop.jpg
+localization_errors,7235,7235.png,YOLO 640: localization,visual_examples\localization_errors\7235_059_full.jpg,visual_examples\localization_errors\7235_059_crop.jpg
+false_positives,182,182.png,YOLO 640: background,visual_examples\false_positives\182_060_full.jpg,visual_examples\false_positives\182_060_crop.jpg
+false_positives,816,816.png,YOLO 640: background,visual_examples\false_positives\816_061_full.jpg,visual_examples\false_positives\816_061_crop.jpg
+false_positives,3592,3592.png,YOLO 640: background,visual_examples\false_positives\3592_062_full.jpg,visual_examples\false_positives\3592_062_crop.jpg
+false_positives,4012,4012.png,YOLO 640: background,visual_examples\false_positives\4012_063_full.jpg,visual_examples\false_positives\4012_063_crop.jpg
+false_positives,4049,4049.png,YOLO 640: background,visual_examples\false_positives\4049_064_full.jpg,visual_examples\false_positives\4049_064_crop.jpg
+false_positives,4149,4149.png,YOLO 640: background,visual_examples\false_positives\4149_065_full.jpg,visual_examples\false_positives\4149_065_crop.jpg
+false_positives,4285,4285.png,YOLO 640: background,visual_examples\false_positives\4285_066_full.jpg,visual_examples\false_positives\4285_066_crop.jpg
+false_positives,4289,4289.png,YOLO 640: background,visual_examples\false_positives\4289_067_full.jpg,visual_examples\false_positives\4289_067_crop.jpg
+false_positives,4320,4320.png,YOLO 640: background,visual_examples\false_positives\4320_068_full.jpg,visual_examples\false_positives\4320_068_crop.jpg
+false_positives,4494,4494.png,YOLO 640: background,visual_examples\false_positives\4494_069_full.jpg,visual_examples\false_positives\4494_069_crop.jpg

@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "checks": {
+    "dataset_455_1211_980": true,
+    "unique_pair_ids": true,
+    "640_checkpoint_and_gt_hash_match": true,
+    "640_all_455_images_processed": true,
+    "640_prediction_valid": true,
+    "640_counting_and_class_sums": true,
+    "640_precision_recall_f1": true,
+    "640_small_pair_counts": true,
+    "640_benchmark_3x455": true,
+    "1280_checkpoint_and_gt_hash_match": true,
+    "1280_all_455_images_processed": true,
+    "1280_prediction_valid": true,
+    "1280_counting_and_class_sums": true,
+    "1280_precision_recall_f1": true,
+    "1280_small_pair_counts": true,
+    "1280_benchmark_3x455": true,
+    "groups_sum": true,
+    "group_equations": true,
+    "class_gt_totals": true,
+    "xlsx_xml_ablation_summary": true,
+    "xlsx_xml_per_class_ap": true,
+    "visual_index_exists": true,
+    "crowd_is_zero": true
+  },
+  "protocol": {
+    "dataset": "v2 reviewed test",
+    "confidence_for_AP_export": 0.001,
+    "nms_iou": 0.7,
+    "max_det": 100,
+    "fixed_threshold_confidence": 0.25,
+    "matching_iou": 0.5,
+    "small_area": "bbox original pixels < 1024",
+    "coco_area_boundary": "pycocotools includes endpoints"
+  },
+  "limitations": [
+    "XLSX ZIP and XML structure checked; not visually opened in Excel.",
+    "Test set has previously been examined.",
+    "Earlier 640 concurrent writer means provenance not conclusively proved."
+  ]
+}

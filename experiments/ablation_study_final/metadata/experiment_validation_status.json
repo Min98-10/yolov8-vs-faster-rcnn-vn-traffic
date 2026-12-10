@@ -1,0 +1,21 @@
+{
+  "test_images": 455,
+  "test_annotations": 1211,
+  "test_small": 980,
+  "unit_tests": "8 passed",
+  "predictions_cached_with_sha256": true,
+  "benchmark_images_per_model": 1365,
+  "benchmark_rounds": 3,
+  "same_device": true,
+  "xlsx_writer": "standard library Open XML, numerical cells",
+  "test_previously_examined": true,
+  "warnings": [
+    "Two processes briefly shared the 640 output directory; recorded checks reduce but cannot eliminate provenance uncertainty.",
+    "1280 resumed from Windows onto Colab T4; workers, OS, GPU and software differ.",
+    "One seed per model; no measure of between-run variance.",
+    "Object-level McNemar independence is violated by shared images/streets; image bootstrap does not cluster by street.",
+    "Small is bbox original-pixel area <1024. COCOeval area boundaries are inclusive.",
+    "Test was previously examined; do not tune checkpoints or thresholds on it.",
+    "Inference predictions retained after model NMS and max_det=100, so they cannot support arbitrary alternate NMS settings."
+  ]
+}

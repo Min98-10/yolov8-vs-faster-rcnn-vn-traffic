@@ -1,0 +1,11 @@
+﻿model,category,FP
+640,wrong_class,60
+640,localization,19
+640,duplicate,11
+640,background,36
+640,other_unmatched,17
+1280,wrong_class,34
+1280,localization,4
+1280,duplicate,3
+1280,background,56
+1280,other_unmatched,9

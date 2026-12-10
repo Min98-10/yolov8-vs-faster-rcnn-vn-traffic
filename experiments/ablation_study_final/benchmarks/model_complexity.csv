@@ -1,0 +1,3 @@
+﻿model,parameters,GFLOPs,checkpoint_bytes,inference_weights_bytes,note
+YOLOv8s 640,11138309,28.6549504,22499306,,GFLOPs estimated with ultralytics get_flops at square input; rectangular inference may differ. Checkpoint size includes optimizer for 1280; not comparable inference-only size.
+YOLOv8s 1280,11138309,114.6198016,111842279,,GFLOPs estimated with ultralytics get_flops at square input; rectangular inference may differ. Checkpoint size includes optimizer for 1280; not comparable inference-only size.

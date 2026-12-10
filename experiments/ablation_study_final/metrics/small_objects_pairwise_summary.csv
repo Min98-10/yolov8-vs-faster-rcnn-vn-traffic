@@ -1,0 +1,2 @@
+﻿N,A,B,C,D,net_C_minus_B,recall_delta_pp,mcnemar_exact_p,bootstrap_image_delta_pp_95_ci,bootstrap_image_samples,bootstrap_seed,statistical_limit
+980,385,43,212,340,169,17.244897959183675,5.062462153913481e-28,"[14.186287582140606, 20.295660969461814]",2000,42,Object-level McNemar assumes independence; multiple signs share images and streets. Image bootstrap accounts for image clustering only.

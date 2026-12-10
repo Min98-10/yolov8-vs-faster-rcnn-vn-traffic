@@ -1,0 +1,6 @@
+﻿metric,unit,delta
+AP_small,pp,17.836606085968103
+small_TP,objects net,169
+inference_latency,relative %,53.68675685186148
+end_to_end_fps,relative %,-19.03632525796687
+peak_allocated_bytes,bytes,40758784.0

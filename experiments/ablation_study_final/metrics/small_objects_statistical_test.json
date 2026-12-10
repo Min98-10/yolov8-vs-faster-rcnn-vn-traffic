@@ -1,0 +1,17 @@
+{
+  "N": 980,
+  "A": 385,
+  "B": 43,
+  "C": 212,
+  "D": 340,
+  "net_C_minus_B": 169,
+  "recall_delta_pp": 17.244897959183675,
+  "mcnemar_exact_p": 5.062462153913481e-28,
+  "bootstrap_image_delta_pp_95_ci": [
+    14.186287582140606,
+    20.295660969461814
+  ],
+  "bootstrap_image_samples": 2000,
+  "bootstrap_seed": 42,
+  "statistical_limit": "Object-level McNemar assumes independence; multiple signs share images and streets. Image bootstrap accounts for image clustering only."
+}

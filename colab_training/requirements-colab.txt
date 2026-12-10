@@ -1,0 +1,5 @@
+# Keep Colab's preinstalled matching torch/torchvision CUDA pair.
+ultralytics==8.4.220
+pycocotools>=2.0.7,<3
+PyYAML>=6,<7
+huggingface_hub>=0.30,<3

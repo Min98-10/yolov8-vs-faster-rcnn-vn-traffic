@@ -1,0 +1,21 @@
+{
+  "verified": [
+    "Both checkpoints have seven model classes and match YAML mapping.",
+    "Both checkpoint arguments specify V2 dataset, seed 42, batch 4, AdamW and same loss/training parameters checked.",
+    "640 logs contain 100 continuous epochs; 20 periodic checkpoint metric rows agree, best metrics match epoch 90.",
+    "1280 best checkpoint reports epoch 83 and is a local copy of best_resume.pt.",
+    "Test split was previously examined by the project and is not an untouched holdout."
+  ],
+  "reported_unverified": [
+    "User reported an AdamW compatibility patch and Colab interruptions; their exact code/impact has not been independently verified from the available artifacts."
+  ],
+  "limitations": [
+    "Two processes briefly shared the 640 output directory; recorded checks reduce but cannot eliminate provenance uncertainty.",
+    "1280 resumed from Windows onto Colab T4; workers, OS, GPU and software differ.",
+    "One seed per model; no measure of between-run variance.",
+    "Object-level McNemar independence is violated by shared images/streets; image bootstrap does not cluster by street.",
+    "Small is bbox original-pixel area <1024. COCOeval area boundaries are inclusive.",
+    "Test was previously examined; do not tune checkpoints or thresholds on it.",
+    "Inference predictions retained after model NMS and max_det=100, so they cannot support arbitrary alternate NMS settings."
+  ]
+}
