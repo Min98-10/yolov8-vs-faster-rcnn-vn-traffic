@@ -1,7 +1,7 @@
 """Compare Faster R-CNN baseline (F1) with class-aware sampling (F2) on validation v2.
 
 Reads COCO predictions only, so no GPU is needed. Writes a JSON, a CSV, a Markdown
-table and two figures. Test data is never used here.
+table and three figures. Test data is never used here.
 """
 import argparse
 import contextlib
@@ -43,10 +43,10 @@ def run_coco(gt, predictions_path):
     return evaluator
 
 
-def class_ap(evaluator, area='all'):
-    """AP50:95 per class; NaN when the class has no ground truth in this area."""
+def class_ap(evaluator, area='all', iou50=False):
+    """AP per class (AP50:95, or AP50); NaN when the class has no ground truth in this area."""
     area_index = evaluator.params.areaRngLbl.index(area)
-    precision = evaluator.eval['precision'][:, :, :, area_index, -1]
+    precision = evaluator.eval['precision'][:1 if iou50 else None, :, :, area_index, -1]
     result = []
     for k in range(precision.shape[2]):
         values = precision[:, :, k]
@@ -56,17 +56,18 @@ def class_ap(evaluator, area='all'):
 
 
 def bootstrap(evaluators, rounds, seed, rare, common):
-    """Paired image bootstrap: both models are scored on the same resampled images."""
+    """Paired image bootstrap: both models are scored on the same resampled images.
+
+    Returns 95% intervals of the delta for mAP, mAP50, small, medium, large, rare, common, then each class.
+    A class without ground truth in a resample is skipped for both models in that round.
+    """
     n_img = len(evaluators[0].params.imgIds)
     n_cat = len(evaluators[0].params.catIds)
     matches = []
     for ev in evaluators:
-        n_area = len(ev.params.areaRng)
         grid = np.empty(len(ev.evalImgs), dtype=object)
         grid[:] = ev.evalImgs
-        matches.append(grid.reshape(n_cat, n_area, n_img)[:, :1])  # area 0 is "all"
-        for params in (ev.params, ev._paramsEval):
-            params.areaRng, params.areaRngLbl = params.areaRng[:1], params.areaRngLbl[:1]
+        matches.append(grid.reshape(n_cat, len(ev.params.areaRng), n_img))
     rng = np.random.default_rng(seed)
     deltas = []
     for _ in range(rounds):
@@ -75,10 +76,30 @@ def bootstrap(evaluators, rounds, seed, rare, common):
         for ev, grid in zip(evaluators, matches):
             ev.evalImgs = grid[:, :, pick].reshape(-1).tolist()
             ev.accumulate()
-            scores.append(class_ap(ev))
-        d = scores[1] - scores[0]
-        deltas.append([np.nanmean(d), np.nanmean(d[rare]), np.nanmean(d[common]), *d])
+            scores.append([class_ap(ev), class_ap(ev, iou50=True)] + [class_ap(ev, a) for a in ('small', 'medium', 'large')])
+        d, *others = np.array(scores[1]) - np.array(scores[0])
+        deltas.append([np.nanmean(d), *(np.nanmean(o) for o in others), np.nanmean(d[rare]), np.nanmean(d[common]), *d])
     return np.nanpercentile(np.array(deltas) * 100, [2.5, 97.5], axis=0).T
+
+
+def expected_boxes(train):
+    """Training boxes per class seen in one epoch: original, and expected under --balance-train."""
+    per_image = {im['id']: {} for im in train['images']}
+    for a in train['annotations']:
+        counts = per_image[a['image_id']]
+        counts[a['category_id']] = counts.get(a['category_id'], 0) + 1
+    images = {}
+    for counts in per_image.values():
+        for c in counts:
+            images[c] = images.get(c, 0) + 1
+    weight = {i: max((1 / images[c] for c in counts), default=1 / len(per_image)) for i, counts in per_image.items()}
+    scale = len(per_image) / sum(weight.values())
+    original, balanced = dict.fromkeys(images, 0), dict.fromkeys(images, 0.)
+    for i, counts in per_image.items():
+        for c, n in counts.items():
+            original[c] += n
+            balanced[c] += n * weight[i] * scale
+    return original, balanced, images
 
 
 def style(ax, grid_axis):
@@ -96,13 +117,31 @@ def plot_classes(rows, path):
         values = [r[key] for r in rows]
         ax.barh(y + offset, values, height, color=color, label=label)
         for yy, value in zip(y + offset, values):
-            ax.text(value + .6, yy, f'{value:.1f}'.replace('.', ','), va='center', fontsize=8.5, color=INK)
-    ax.set_yticks(y, [f"{r['name']} ({r['train_boxes']:,} hộp)".replace(',', '.') for r in rows], color=INK)
+            ax.text(value + .6, yy, f'{value:.1f}'.replace('.', ','), va='center', fontsize=10, color=INK)
+    ax.set_yticks(y, [f"{r['name']} ({r['train_boxes']:,} hộp)".replace(',', '.') for r in rows], color=INK, fontsize=11)
     ax.invert_yaxis()
     ax.set_xlim(0, max(max(r['baseline'], r['balanced']) for r in rows) * 1.12)
-    ax.set_xlabel('AP50:95 trên validation (%)', color=MUTED)
-    ax.set_title('AP từng lớp, xếp từ ít hộp train đến nhiều hộp train', loc='left', color=INK, fontsize=11, pad=28)
-    ax.legend(loc='lower left', bbox_to_anchor=(0, 1), ncols=2, frameon=False, fontsize=9)
+    ax.set_xlabel('AP50:95 trên validation (%)', color=MUTED, fontsize=11)
+    ax.legend(loc='lower left', bbox_to_anchor=(0, 1), ncols=2, frameon=False, fontsize=11)
+    style(ax, 'x')
+    fig.savefig(path, dpi=200, bbox_inches='tight')
+    plt.close(fig)
+
+
+def plot_distribution(rows, path):
+    fig, ax = plt.subplots(figsize=(7.2, 4.8))
+    y = np.arange(len(rows))
+    for key, label, color, offset in (('train_boxes', 'Lấy mẫu thường', BLUE, -.19), ('balanced_boxes', 'Lấy mẫu cân bằng (kỳ vọng)', ORANGE, .19)):
+        values = [r[key] for r in rows]
+        ax.barh(y + offset, values, .34, color=color, label=label)
+        for yy, value in zip(y + offset, values):
+            ax.text(value + 25, yy, f'{value:,.0f}'.replace(',', '.'), va='center', fontsize=10, color=INK)
+    ax.set_yticks(y, [r['name'] for r in rows], color=INK, fontsize=11)
+    ax.invert_yaxis()
+    ax.set_xlim(0, max(max(r['train_boxes'], r['balanced_boxes']) for r in rows) * 1.12)
+    ax.set_xlabel('Số hộp trong một epoch', color=MUTED, fontsize=11)
+    ax.xaxis.set_major_formatter(lambda v, _: f'{v:,.0f}'.replace(',', '.'))
+    ax.legend(loc='lower left', bbox_to_anchor=(0, 1), ncols=2, frameon=False, fontsize=11)
     style(ax, 'x')
     fig.savefig(path, dpi=200, bbox_inches='tight')
     plt.close(fig)
@@ -141,9 +180,7 @@ def main():
     args = parser.parse_args()
 
     train = json.loads((DATA / 'train.json').read_text(encoding='utf-8'))
-    boxes = {}
-    for a in train['annotations']:
-        boxes[a['category_id']] = boxes.get(a['category_id'], 0) + 1
+    boxes, balanced_boxes, class_images = expected_boxes(train)
 
     with contextlib.redirect_stdout(io.StringIO()):  # pycocotools prints a lot
         gt = load_gt(DATA / 'val.json')
@@ -159,13 +196,15 @@ def main():
     overall = []
     for name, index in (('mAP50:95', 0), ('mAP50', 1), ('AP nhỏ', 3), ('AP vừa', 4), ('AP lớn', 5)):
         overall.append({'name': name, 'baseline': stats[0][index], 'balanced': stats[1][index]})
-    overall[0]['ci95'] = interval[0].tolist()
-    for name, group, ci in ((f'Trung bình {RARE_COUNT} lớp ít hộp nhất', rare, interval[1]),
-                            ('Trung bình các lớp còn lại', common, interval[2])):
+    for row, ci in zip(overall, interval):
+        row['ci95'] = ci.tolist()
+    for name, group, ci in ((f'Trung bình {RARE_COUNT} lớp ít hộp nhất', rare, interval[5]),
+                            ('Trung bình các lớp còn lại', common, interval[6])):
         overall.append({'name': name, 'baseline': ap[0][group].mean(), 'balanced': ap[1][group].mean(), 'ci95': ci.tolist()})
     classes = [{'name': gt.cats[cat_ids[k]]['name'], 'train_boxes': boxes[cat_ids[k]],
+                'train_images': class_images[cat_ids[k]], 'balanced_boxes': balanced_boxes[cat_ids[k]],
                 'val_boxes': len(gt.getAnnIds(catIds=[cat_ids[k]])),
-                'baseline': ap[0][k], 'balanced': ap[1][k], 'ci95': interval[3 + k].tolist(),
+                'baseline': ap[0][k], 'balanced': ap[1][k], 'ci95': interval[7 + k].tolist(),
                 'small_baseline': small[0][k], 'small_balanced': small[1][k]} for k in order]
     for row in overall + classes:
         row['delta'] = row['balanced'] - row['baseline']
@@ -195,6 +234,7 @@ def main():
         f'bootstrap theo ảnh ({args.bootstrap} lượt), chưa tính phụ thuộc theo tuyến đường và dao động giữa các lần huấn luyện.\n\n'
         + table + '\n', encoding='utf-8')
 
+    plot_distribution(classes, args.output / 'phan_bo_lop.png')
     plot_classes(classes, args.output / 'ap_tung_lop.png')
     plot_epochs(read_log(args.baseline_log), read_log(args.balanced_log), args.output / 'theo_epoch.png')
     print(table)

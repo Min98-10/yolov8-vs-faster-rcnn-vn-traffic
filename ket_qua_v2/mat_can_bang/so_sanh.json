@@ -19,24 +19,40 @@
       "name": "mAP50",
       "baseline": 63.005495551830684,
       "balanced": 63.72045454521897,
+      "ci95": [
+        -0.620075400752214,
+        2.1900948734881034
+      ],
       "delta": 0.7149589933882865
     },
     {
       "name": "AP nhỏ",
       "baseline": 33.64397921876544,
       "balanced": 33.96253510369884,
+      "ci95": [
+        -0.7869451089104378,
+        1.4939971239409426
+      ],
       "delta": 0.3185558849334029
     },
     {
       "name": "AP vừa",
       "baseline": 63.046440544636326,
       "balanced": 63.40858711326304,
+      "ci95": [
+        -1.582821964704169,
+        1.9270846192153783
+      ],
       "delta": 0.3621465686267129
     },
     {
       "name": "AP lớn",
       "baseline": 73.75004500450044,
       "balanced": 57.62157377711996,
+      "ci95": [
+        -23.444122154720866,
+        0.7316493100081316
+      ],
       "delta": -16.128471227380473
     },
     {
@@ -64,6 +80,8 @@
     {
       "name": "Cấm rẽ",
       "train_boxes": 456,
+      "train_images": 371,
+      "balanced_boxes": 904.9653146752141,
       "val_boxes": 47,
       "baseline": 31.059543585831694,
       "balanced": 32.766704076692804,
@@ -78,6 +96,8 @@
     {
       "name": "Hiệu lệnh",
       "train_boxes": 758,
+      "train_images": 588,
+      "balanced_boxes": 1043.5517092525415,
       "val_boxes": 113,
       "baseline": 38.19212723168744,
       "balanced": 39.068261725326465,
@@ -92,6 +112,8 @@
     {
       "name": "Giới hạn tốc độ",
       "train_boxes": 778,
+      "train_images": 359,
+      "balanced_boxes": 1593.3885909842281,
       "val_boxes": 71,
       "baseline": 50.31298194877256,
       "balanced": 48.65309251012357,
@@ -106,6 +128,8 @@
     {
       "name": "Cấm ngược chiều",
       "train_boxes": 1058,
+      "train_images": 837,
+      "balanced_boxes": 1326.0316083107698,
       "val_boxes": 106,
       "baseline": 44.23700192102032,
       "balanced": 42.5747134664635,
@@ -120,6 +144,8 @@
     {
       "name": "Cấm còn lại",
       "train_boxes": 1375,
+      "train_images": 883,
+      "balanced_boxes": 1729.471495122222,
       "val_boxes": 101,
       "baseline": 30.723558330464616,
       "balanced": 32.97943292906699,
@@ -134,6 +160,8 @@
     {
       "name": "Cấm dừng và đỗ",
       "train_boxes": 1817,
+      "train_images": 1334,
+      "balanced_boxes": 1889.5729579830256,
       "val_boxes": 127,
       "baseline": 42.615896663361646,
       "balanced": 42.411078068609,
@@ -148,6 +176,8 @@
     {
       "name": "Nguy hiểm",
       "train_boxes": 2279,
+      "train_images": 1410,
+      "balanced_boxes": 1695.01362771161,
       "val_boxes": 452,
       "baseline": 36.57786843802973,
       "balanced": 35.95145925971151,
