@@ -1,5 +1,6 @@
 ﻿import csv, gc, os, shutil, subprocess, time
 from pathlib import Path
+from functools import lru_cache
 import cv2
 import numpy as np
 import torch
@@ -7,9 +8,10 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 NAMES = ['Cấm ngược chiều', 'Cấm dừng đỗ', 'Cấm rẽ', 'Giới hạn tốc độ', 'Cấm còn lại', 'Nguy hiểm', 'Hiệu lệnh']
+CLASS_KEYS = ['cam_nguoc_chieu', 'cam_dung_do', 'cam_re', 'gioi_han_toc_do', 'cam_con_lai', 'nguy_hiem', 'hieu_lenh']
 MODELS = {
- 'YOLOv8s 640': ('yolo', ROOT/'experiments/Y1_v2_yolov8s_640-2/weights/best.pt', 640),
- 'YOLOv8s 1280': ('yolo', Path(os.environ.get('YOLO1280_CHECKPOINT', str(ROOT/'checkpoints/yolov8s_1280_best.pt'))), 1280),
+ 'YOLOv8s 640': ('yolo', ROOT/'experiments/ablation_study_v2/logs/yolo640/weights/best.pt', 640),
+ 'YOLOv8s 1280': ('yolo', Path(os.environ.get('YOLO1280_CHECKPOINT', str(ROOT/'experiments/ablation_study_v2/results/yolo1280_colab/best_resume.pt'))), 1280),
  'Faster R-CNN': ('frcnn', ROOT/'experiments/F1_fasterrcnn_v2/best.pt', 800),
 }
 DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'
@@ -20,7 +22,8 @@ class Detector:
   if self.kind == 'yolo':
    from ultralytics import YOLO
    self.model = YOLO(str(path))
-   if len(self.model.names) != 7: raise ValueError('Checkpoint YOLO phải có đúng 7 lớp.')
+   if self.model.task != 'detect' or [self.model.names.get(i) for i in range(7)] != CLASS_KEYS or len(self.model.names) != 7: raise ValueError('Checkpoint không khớp kiến trúc hoặc nhãn dự án.')
+   if self.model.model.args.get('imgsz') != self.size: raise ValueError('Checkpoint không khớp kích thước đầu vào.')
   else:
    from torchvision.models.detection import fasterrcnn_resnet50_fpn
    from torchvision.models.detection.faster_rcnn import FastRCNNPredictor
@@ -60,13 +63,18 @@ def draw(frame, rows):
   d.rectangle((x1,y,x1+box[2]-box[0]+8,y+h),fill='#003b35'); d.text((x1+4,y),label,font=font,fill='white')
  return cv2.cvtColor(np.array(im),cv2.COLOR_RGB2BGR)
 
+@lru_cache(maxsize=1)
 def ffmpeg_path():
  path=os.environ.get('FFMPEG_PATH') or shutil.which('ffmpeg')
- if path: return path
+ if not path:
+  try:
+   import imageio_ffmpeg
+   path=imageio_ffmpeg.get_ffmpeg_exe()
+  except (ImportError, RuntimeError): return None
  try:
-  import imageio_ffmpeg
-  return imageio_ffmpeg.get_ffmpeg_exe()
- except ImportError: return None
+  check=subprocess.run([path,'-hide_banner','-encoders'],capture_output=True,timeout=10,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+  return path if check.returncode==0 and b'libx264' in check.stdout else None
+ except (OSError, subprocess.SubprocessError): return None
 
 def run(job, path, is_video, selected, conf, iou, outdir):
  results=[]
@@ -96,10 +104,8 @@ def run(job, path, is_video, selected, conf, iou, outdir):
    index=selected.index(name); prefix=f'model_{index}'
    proc=None
    if is_video:
-    # yuv420p requires even dimensions; yuv444p preserves odd sizes but browser support varies.
-    pix='yuv420p' if w%2==0 and h%2==0 else 'yuv444p'
-    proc=subprocess.Popen([ff,'-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{w}x{h}','-r',str(fps),'-i','-','-an','-c:v','libx264','-pix_fmt',pix,'-movflags','+faststart',str(outdir/(prefix+'.mp4'))],stdin=subprocess.PIPE,stderr=subprocess.PIPE)
-   start=time.perf_counter(); infer=0; count=0; n=0; confidence_sum=0; last_preview=0; details=[]
+    proc=subprocess.Popen([ff,'-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{w}x{h}','-r',str(fps),'-i','-','-an','-vf','pad=ceil(iw/2)*2:ceil(ih/2)*2','-c:v','libx264','-pix_fmt','yuv420p','-movflags','+faststart',str(outdir/(prefix+'.mp4'))],stdin=subprocess.PIPE,stderr=subprocess.PIPE,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+   start=time.perf_counter(); infer=0; count=0; n=0; confidence_sum=0; last_preview=0; details=[]; by_class={}
    try:
     with (outdir/(prefix+'.csv')).open('w',encoding='utf-8-sig',newline='') as f:
      writer=csv.writer(f); writer.writerow(['frame_index','timestamp_seconds','class','confidence','x1','y1','x2','y2'])
@@ -112,6 +118,7 @@ def run(job, path, is_video, selected, conf, iou, outdir):
       for c,s,*box in rows:
        writer.writerow([n,round(n/fps,6),NAMES[c],round(s,6),*[round(x,2) for x in box]])
        confidence_sum+=s
+       by_class[NAMES[c]]=by_class.get(NAMES[c],0)+1
        if not is_video: details.append({'class':NAMES[c],'confidence':s,'box':box})
       annotated=draw(frame,rows)
       if is_video:
@@ -124,14 +131,15 @@ def run(job, path, is_video, selected, conf, iou, outdir):
         last_preview=time.monotonic()
       else: cv2.imencode('.png',annotated)[1].tofile(str(outdir/(prefix+'.png')))
       n+=1; elapsed=time.perf_counter()-start
-      job.update(frame=n,total=total,progress=min(1,n/total) if total else 0,actual_fps=n/elapsed,eta=(total-n)*elapsed/n if total else None,message=f'Đang xử lý {name}')
+      job.update(frame=n,total=total,progress=min(1,n/total) if total else 0,actual_fps=n/elapsed,elapsed=elapsed,eta=max(0,(total-n)*elapsed/n) if total else None,message=f'Đang xử lý {name}')
    finally:
     if cap: cap.release()
     if proc:
      proc.stdin.close(); err=proc.stderr.read().decode(errors='replace'); code=proc.wait()
-     if code: raise RuntimeError(f'Lỗi mã hóa FFmpeg: {err[-500:]}')
+     if code and not (job['cancel'] and n == 0): raise RuntimeError(f'Lỗi mã hóa FFmpeg: {err[-500:]}')
    elapsed=time.perf_counter()-start
-   results.append(dict(model=name,frames=n,detections=count,inference_seconds=round(infer,4),inference_fps=round(n/infer,2) if infer else 0,wall_seconds=round(elapsed,3),mean_confidence=confidence_sum/count if count else None,details=details,output=prefix+('.mp4' if is_video else '.png'),csv=prefix+'.csv',partial=job['cancel']))
+   if job['cancel'] and n == 0: break
+   results.append(dict(model=name,input_size=model.size,frames=n,detections=count,inference_seconds=round(infer,4),inference_fps=round(n/infer,2) if infer else 0,actual_fps=round(n/elapsed,2) if elapsed else 0,wall_seconds=round(elapsed,3),mean_confidence=confidence_sum/count if count else None,details=details,by_class=by_class,output=prefix+('.mp4' if is_video else '.png'),csv=prefix+'.csv',partial=job['cancel']))
    job['results']=results
   finally: model.close()
  job.update(state='cancelled' if job['cancel'] else 'done', message='Đã dừng an toàn' if job['cancel'] else 'Hoàn tất')

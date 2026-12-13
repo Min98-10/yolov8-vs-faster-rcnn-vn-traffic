@@ -193,3 +193,37 @@ Chạy `python xuat_tensorboard.py` để dựng TensorBoard từ các số li�
 Mã nguồn báo cáo và slide nằm trong `docs/final/`. Biên dịch tại thư mục đó bằng `latexmk -xelatex bao_cao.tex slide.tex` hoặc chạy `tectonic bao_cao.tex` và `tectonic slide.tex`. Báo cáo dùng [mẫu ACL chính thức](https://github.com/acl-org/acl-style-files) với BibTeX. Khi có mã nhóm và tỉ lệ đóng góp đã xác nhận, cập nhật mục đóng góp, biên dịch lại và đặt tên PDF nộp theo mẫu `NhomXX_DeTai01.pdf`.
 
 Phân bổ 11 phút trình bày theo thứ tự slide: giới thiệu nhóm 30 giây, bài toán 1 phút, dữ liệu 1 phút 15 giây, hai detector 1 phút 30 giây, giao thức 1 phút, bảng kết quả 1 phút 15 giây, biển nhỏ và tốc độ 1 phút, rà soát và giới hạn 1 phút 15 giây, demo 1 phút 30 giây, kết luận 45 giây.
+
+## VN Traffic AI — ứng dụng cục bộ
+
+Ứng dụng dashboard hỗ trợ nhận diện ảnh JPG/JPEG/PNG, video MP4/AVI/MOV, so sánh ba mô hình và xem kết quả ablation. Không cần chạy training hoặc thay đổi dataset để dùng ứng dụng.
+
+### Cài đặt và khởi động trên Windows
+
+Cần Python, PyTorch và torchvision tương thích; giữ nguyên bản PyTorch/CUDA đang hoạt động. Từ thư mục gốc dự án, nếu môi trường hiện tại là `C:\trafic\.venv`:
+
+```powershell
+cd C:\trafic\vn-traffic-sign-detection
+..\.venv\Scripts\python.exe -m pip install -r requirements-demo.txt
+..\.venv\Scripts\python.exe demo\app.py
+```
+
+Mở http://127.0.0.1:8501. Giữ terminal đang chạy; nhấn Ctrl+C để dừng. Nếu đã kích hoạt môi trường khác, thay đường dẫn Python bằng `python`. Không chạy hai máy chủ trên cùng cổng.
+
+`imageio-ffmpeg` cung cấp FFmpeg; cũng có thể cài FFmpeg có `libx264` trong PATH hoặc đặt biến `FFMPEG_PATH` đến `ffmpeg.exe`. Video xuất MP4 H.264 yuv420p, không có âm thanh; chiều lẻ được thêm tối đa một pixel để tương thích trình duyệt. FPS nguồn được giữ nếu OpenCV đọc được. AVI/MOV đầu vào có thể không phát trực tiếp trong một số trình duyệt dù vẫn được xử lý.
+
+### Checkpoint và đồng bộ
+
+Mặc định dùng các checkpoint sau (cần có tệp cục bộ, không tự huấn luyện):
+
+- YOLOv8s 640: `experiments/ablation_study_v2/logs/yolo640/weights/best.pt`.
+- YOLOv8s 1280: `experiments/ablation_study_v2/results/yolo1280_colab/best_resume.pt`.
+- Faster R-CNN: `experiments/F1_fasterrcnn_v2/best.pt`.
+
+Hai checkpoint YOLO mặc định được kiểm tra SHA-256 so với `experiments/ablation_study_final/metadata/checkpoint_provenance.json`. Nút **Đồng bộ YOLO 1280** đọc tệp `training/yolo1280_v2/best_resume.pt` từ dataset `Min98-10/vn-traffic-sign-dataset`, nhánh `yolo1280-v2-checkpoints`, dùng thông tin xác thực Hugging Face đã cấu hình. Cần mạng và quyền đọc repository. Tệp được kiểm tra và lưu theo SHA-256 trong `checkpoints/huggingface/`, cùng manifest để khôi phục sau khi khởi động lại; checkpoint cũ không bị ghi đè. Chỉ tải checkpoint từ nguồn tin cậy vì PyTorch/Ultralytics có thể giải tuần tự mã Python. Có thể đặt `YOLO1280_CHECKPOINT` trước khi chạy để chọn tệp cục bộ khác; checkpoint vẫn được kiểm tra khi nạp.
+
+### Cách dùng và diễn giải
+
+Chọn chức năng trong sidebar, kéo thả tệp, chọn mô hình và ngưỡng rồi nhấn **Bắt đầu nhận diện**. Chế độ so sánh chạy lần lượt trên cùng đầu vào; dùng **Dừng an toàn** để dừng sau frame hiện tại. Tệp kết quả và CSV có thể tải riêng cho từng mô hình. Tệp tạm quá một giờ được dọn ở lần bắt đầu tác vụ tiếp theo; đóng máy chủ sẽ dọn thư mục tạm của phiên.
+
+Inference gồm tiền xử lý, truyền dữ liệu, suy luận, NMS và chuyển kết quả về CPU; không gồm đọc, vẽ hoặc mã hóa. Mỗi mô hình được warm-up một lần. Video đếm lượt phát hiện qua các frame, không phải số biển báo duy nhất. Kết quả YOLO ablation thuộc tập test V2 đã từng được xem; Faster R-CNN hiển thị riêng trên validation V2, không so sánh trực tiếp với test. Các ô thiếu dữ liệu hiển thị N/A. Chỉ số benchmark trong dashboard lấy từ benchmark thông thường, không phải benchmark contended.
