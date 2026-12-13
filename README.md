@@ -196,6 +196,8 @@ Phân bổ 11 phút trình bày theo thứ tự slide: giới thiệu nhóm 30 g
 
 ## VN Traffic AI — ứng dụng cục bộ
 
+**Chạy nhanh trên máy mới (Windows, Python 3.10–3.13):** `git pull` rồi nhấn đúp `chay_demo.bat`. Lần đầu script tạo môi trường và tải thư viện nên cần Internet; các lần sau chạy ngay. Ảnh thử nằm trong `demo/anh_mau/`, video thử trong `demo/video_mau/`. Máy không có GPU NVIDIA vẫn chạy được nhưng chậm hơn nhiều.
+
 Ứng dụng dashboard hỗ trợ nhận diện ảnh JPG/JPEG/PNG, video MP4/AVI/MOV, so sánh ba mô hình và xem kết quả ablation. Không cần chạy training hoặc thay đổi dataset để dùng ứng dụng.
 
 ### Cài đặt và khởi động trên Windows
@@ -219,6 +221,8 @@ Mặc định dùng các checkpoint sau (cần có tệp cục bộ, không tự
 - YOLOv8s 640: `experiments/ablation_study_v2/logs/yolo640/weights/best.pt`.
 - YOLOv8s 1280: `experiments/ablation_study_v2/results/yolo1280_colab/best_resume.pt`.
 - Faster R-CNN: `experiments/F1_fasterrcnn_v2/best.pt`.
+
+Khi thiếu các tệp trên, ứng dụng dùng bản chỉ để suy luận trong `demo/checkpoints/` (có trong Git, kiểm tra bằng `sha256.json`). Bản này bỏ trạng thái optimizer; trọng số Faster R-CNN lưu ở FP16. So trên 111 ảnh validation với confidence 0,25: hai mô hình YOLO cho kết quả giống hệt bản gốc, Faster R-CNN giống lớp phát hiện ở 110/111 ảnh. Không dùng các tệp này để huấn luyện tiếp.
 
 Hai checkpoint YOLO mặc định được kiểm tra SHA-256 so với `experiments/ablation_study_final/metadata/checkpoint_provenance.json`. Nút **Đồng bộ YOLO 1280** đọc tệp `training/yolo1280_v2/best_resume.pt` từ dataset `Min98-10/vn-traffic-sign-dataset`, nhánh `yolo1280-v2-checkpoints`, dùng thông tin xác thực Hugging Face đã cấu hình. Cần mạng và quyền đọc repository. Tệp được kiểm tra và lưu theo SHA-256 trong `checkpoints/huggingface/`, cùng manifest để khôi phục sau khi khởi động lại; checkpoint cũ không bị ghi đè. Chỉ tải checkpoint từ nguồn tin cậy vì PyTorch/Ultralytics có thể giải tuần tự mã Python. Có thể đặt `YOLO1280_CHECKPOINT` trước khi chạy để chọn tệp cục bộ khác; checkpoint vẫn được kiểm tra khi nạp.
 

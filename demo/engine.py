@@ -9,10 +9,14 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 NAMES = ['Cấm ngược chiều', 'Cấm dừng đỗ', 'Cấm rẽ', 'Giới hạn tốc độ', 'Cấm còn lại', 'Nguy hiểm', 'Hiệu lệnh']
 CLASS_KEYS = ['cam_nguoc_chieu', 'cam_dung_do', 'cam_re', 'gioi_han_toc_do', 'cam_con_lai', 'nguy_hiem', 'hieu_lenh']
+CHECKPOINTS = Path(__file__).resolve().parent/'checkpoints'
+def _weights(original, bundled):
+ # Prefer the full local training checkpoint; a fresh clone only has the inference-only copy.
+ return original if original.is_file() else CHECKPOINTS/bundled
 MODELS = {
- 'YOLOv8s 640': ('yolo', ROOT/'experiments/ablation_study_v2/logs/yolo640/weights/best.pt', 640),
- 'YOLOv8s 1280': ('yolo', Path(os.environ.get('YOLO1280_CHECKPOINT', str(ROOT/'experiments/ablation_study_v2/results/yolo1280_colab/best_resume.pt'))), 1280),
- 'Faster R-CNN': ('frcnn', ROOT/'experiments/F1_fasterrcnn_v2/best.pt', 800),
+ 'YOLOv8s 640': ('yolo', _weights(ROOT/'experiments/ablation_study_v2/logs/yolo640/weights/best.pt', 'yolov8s_640.pt'), 640),
+ 'YOLOv8s 1280': ('yolo', Path(os.environ['YOLO1280_CHECKPOINT']) if os.environ.get('YOLO1280_CHECKPOINT') else _weights(ROOT/'experiments/ablation_study_v2/results/yolo1280_colab/best_resume.pt', 'yolov8s_1280.pt'), 1280),
+ 'Faster R-CNN': ('frcnn', _weights(ROOT/'experiments/F1_fasterrcnn_v2/best.pt', 'faster_rcnn.pt'), 800),
 }
 DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'
 class Detector:

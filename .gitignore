@@ -44,6 +44,8 @@ prediction*.json
 *.engine
 *.safetensors
 *.weights
+# Inference-only copies used by the demo app
+!/demo/checkpoints/*.pt
 
 # Packaged archives, temporary files and local logs
 *.zip

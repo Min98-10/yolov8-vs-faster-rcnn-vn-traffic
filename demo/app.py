@@ -3,7 +3,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
 import torch
-from engine import DEVICE, MODELS, ROOT, CLASS_KEYS, ffmpeg_path, run
+from engine import CHECKPOINTS, DEVICE, MODELS, ROOT, CLASS_KEYS, ffmpeg_path, run
 from data_service import BASE as DATA_ROOT, FIGURES, GROUPS, dashboard
 
 BASE=Path(__file__).resolve().parent
@@ -72,6 +72,8 @@ def model_available(name):
  kind,path,size=MODELS[name]
  if not path.is_file(): return False
  try:
+  if path.parent==CHECKPOINTS:
+   return digest(path)==json.loads((CHECKPOINTS/'sha256.json').read_text(encoding='utf-8'))[path.name]
   if kind=='yolo' and path.parent == MANIFEST.parent:
    saved=json.loads(MANIFEST.read_text(encoding='utf-8'))
    return saved.get('filename')==path.name and digest(path)==saved.get('sha256')
