@@ -10,14 +10,14 @@ Phạm Văn Minh (24022411) \quad Hoàng Tuấn Anh (24022249) \quad Vũ Thế A
 \begin{document}
 \maketitle
 \begin{abstract}
-Biển báo trong ảnh camera hành trình thường chiếm ít pixel, khiến việc phát hiện và phân loại trở nên khó khăn. Nghiên cứu này khảo sát ba cấu hình phát hiện bảy nhóm biển báo giao thông Việt Nam trên bộ ZA Traffic 2020 gồm YOLOv8s ở kích thước đầu vào 640 và 1280 pixel, cùng Faster R-CNN với backbone ResNet50-FPN. Sau khi loại hộp trùng hoàn toàn và rà soát ảnh trùng byte, nhóm giữ lại 4.469 ảnh và chia theo mã tuyến đường. Trên 441 ảnh validation, YOLOv8s 1280 đạt AP50 69,72\%, AP50:95 45,94\% và AP biển nhỏ 42,67\%. So với YOLOv8s 640, AP biển nhỏ tăng 17,53 điểm phần trăm. Faster R-CNN đạt AP lớn 73,75\%, cao nhất trong ba cấu hình. Trong phép đo trên RTX 3060, thời gian trung bình của YOLOv8s 1280 và Faster R-CNN lần lượt là 39,97 và 88,92 ms/ảnh. Khác biệt về batch, cấu hình suy luận và việc dùng validation để chọn checkpoint giới hạn cách diễn giải kết quả.
+Biển báo trong ảnh camera hành trình thường chiếm ít pixel, khiến việc phát hiện và phân loại trở nên khó khăn. Nghiên cứu này khảo sát ba cấu hình phát hiện bảy nhóm biển báo giao thông Việt Nam trên bộ ZA Traffic 2020 gồm YOLOv8s ở kích thước đầu vào 640 và 1280 pixel, cùng Faster R-CNN với backbone ResNet50-FPN. Sau khi loại hộp trùng hoàn toàn và rà soát ảnh trùng byte, nhóm giữ lại 4.469 ảnh và chia theo mã tuyến đường. Trên 441 ảnh validation, YOLOv8s 1280 đạt AP50 69,72\%, AP50:95 45,94\% và AP biển nhỏ 42,67\%. So với YOLOv8s 640, AP biển nhỏ tăng 17,53 điểm phần trăm. Faster R-CNN đạt AP lớn 73,75\%, cao nhất trong ba cấu hình. Trong phép đo trên RTX 3060, thời gian trung bình của YOLOv8s 1280 và Faster R-CNN lần lượt là 39,97 và 88,92 ms/ảnh. Lấy mẫu cân bằng lớp cho Faster R-CNN chưa cho thấy cải thiện rõ ràng. Với YOLOv8s 1280, gộp dự đoán trên ảnh nguyên và trên mảnh 960 pixel nâng AP50:95 lên 47,84\% và AP biển nhỏ lên 45,07\%, đổi lại thời gian suy luận tăng khoảng 3,8 lần. Khác biệt về batch, cấu hình suy luận và việc dùng validation để chọn checkpoint giới hạn cách diễn giải kết quả.
 \end{abstract}
 
 \section{Giới thiệu}
 Đầu vào là ảnh RGB từ camera hành trình. Đầu ra là danh sách hộp giới hạn theo tọa độ ảnh, nhãn một trong bảy nhóm biển báo và độ tin cậy. Các biển nhỏ, bị che khuất và phân bố lớp lệch khiến AP tổng thể có thể che đi khác biệt giữa các nhóm kích thước. Nhóm chuẩn bị nhãn COCO và YOLO, chia dữ liệu theo tuyến rồi đo AP chung và AP theo diện tích hộp dưới cùng giao thức.
 
 \section{Nghiên cứu liên quan}
-\citet{redmon2015yolo} đặt nền tảng cho họ YOLO bằng cách dự đoán vị trí và lớp trong một lần truyền thuận. \citet{ren2015fasterrcnn} đưa mạng đề xuất vùng vào detector hai giai đoạn. \citet{akyon2022sahi} khảo sát chia lát ảnh để tăng kích thước biểu kiến của vật thể nhỏ khi suy luận. Hướng chia lát làm cơ sở cho thí nghiệm tiếp theo.
+\citet{redmon2015yolo} đặt nền tảng cho họ YOLO bằng cách dự đoán vị trí và lớp trong một lần truyền thuận. \citet{ren2015fasterrcnn} đưa mạng đề xuất vùng vào detector hai giai đoạn. \citet{akyon2022sahi} khảo sát chia lát ảnh để tăng kích thước biểu kiến của vật thể nhỏ khi suy luận. Hướng này là cơ sở cho thí nghiệm chia lát trong báo cáo.
 
 \section{Phương pháp}
 \paragraph{YOLOv8s.}
@@ -40,6 +40,12 @@ $\rightarrow$ RoI Align $\rightarrow$ đầu RoI $\rightarrow$ NMS
 \end{figure}
 
 Nhóm viết mã chia dữ liệu, xử lý ảnh trùng, chuyển nhãn, huấn luyện Faster R-CNN, xuất dự đoán COCO và tổng hợp chỉ số. Kiến trúc và hàm mất mát dùng triển khai của Ultralytics và torchvision. Phép tính AP dùng pycocotools.
+
+\paragraph{Lấy mẫu cân bằng lớp.}
+Nhóm khảo sát lấy mẫu có trọng số ở mức ảnh cho Faster R-CNN. Gọi $n_c$ là số ảnh train chứa lớp $c$ và $C_i$ là tập lớp có trong ảnh $i$. Trọng số của ảnh là $w_i=\max_{c\in C_i} 1/n_c$, tức là lấy theo lớp hiếm nhất trong ảnh. Mỗi epoch lấy 3.573 lượt ảnh có hoàn lại theo $w_i$. Mô phỏng cho thấy tỉ lệ giữa lớp nhiều hộp nhất và ít hộp nhất giảm từ 5,0 xuống khoảng 2,1 lần. Tỉ lệ này không về 1 vì một ảnh có thể chứa nhiều lớp. Hàm mất mát, kiến trúc, seed và lịch huấn luyện giữ nguyên, validation không lấy mẫu lại.
+
+\paragraph{Chia lát và gộp dự đoán.}
+Khi suy luận với YOLOv8s 1280, ảnh được cắt thành các mảnh chồng lấn 20\%, mỗi mảnh đưa về kích thước đầu vào 1280. Hộp trên mảnh được ánh xạ về tọa độ ảnh gốc. Nhóm so sánh ba cách dùng kết quả: chỉ lấy hộp từ mảnh; gộp tất cả hộp từ mảnh và ảnh nguyên; gộp theo kích thước, tức là lấy hộp dưới $32^2$ pixel từ mảnh và các hộp còn lại từ ảnh nguyên. Cả ba cách đều kết thúc bằng NMS theo lớp với IoU 0,7.
 
 \section{Thực nghiệm}
 \subsection{Dữ liệu và chia tập}
@@ -98,23 +104,58 @@ Kết quả phân tích lưu trong kho dùng confidence ít nhất 0,25 và IoU 
 
 Bảng AP theo lớp tính từ toàn bộ dự đoán lưu cho thấy mức tăng AP50:95 lớn nhất của YOLO 1280 so với YOLO 640 là khoảng 19,16 điểm ở nhóm cấm còn lại. Kho lưu CSV, hình minh họa lỗi và cấu hình của phép đối chiếu. Demo chạy với checkpoint bảy lớp \texttt{clean090} từ một lần huấn luyện trước.
 
-\paragraph{Thử nghiệm tiling bổ sung.}
-Một checkpoint YOLOv8s huấn luyện lại đến epoch 6 được đánh giá tạm thời trên 441 ảnh validation v2 khôi phục; checkpoint này khác với checkpoint lịch sử ở Bảng~\ref{tab:ap}. Cả hai nhánh dùng imgsz 1280, confidence 0,001, NMS IoU 0,7 và tối đa 100 hộp mỗi ảnh. Tiling dùng mảnh 640 pixel, chồng lấn 20\%, ánh xạ hộp về ảnh gốc và NMS theo lớp. AP nhỏ tăng từ 32,10\% lên 33,77\%, trong khi AP50:95 giảm từ 37,71\% xuống 34,70\%. Thời gian trung bình sau đọc ảnh đến đầu ra CPU tăng từ 42,21 lên 136,78 ms/ảnh. GPU RTX 4050 Laptop đồng thời huấn luyện, phép đo gồm lần đầu và không gồm đọc ảnh nên chỉ tham khảo, không so trực tiếp với phép đo RTX 3060 ở trên. Kết quả chỉ áp dụng cho checkpoint và cấu hình thử này; xem \texttt{docs/ket\_qua\_tiling\_video\_the\_anh.md}.
+\paragraph{Lấy mẫu cân bằng lớp.}
+Faster R-CNN huấn luyện lại với lấy mẫu cân bằng đạt AP50:95 39,20\% trên validation, so với 39,10\% của baseline. Chênh lệch là $+0,10$ điểm, khoảng bootstrap 95\% theo ảnh là $[-0,88;\,+1,18]$. AP trung bình của ba lớp ít hộp nhất tăng 0,31 điểm $[-1,40;\,+2,49]$. Hình~\ref{fig:canbang} cho thấy thay đổi không đồng đều: cấm rẽ tăng 1,71 điểm nhưng giới hạn tốc độ giảm 1,66 điểm, và khoảng 95\% của cả bảy lớp đều chứa 0. Thí nghiệm vì vậy chưa cho thấy cải thiện rõ ràng.
+
+Số hộp ít không đồng nghĩa với AP thấp: giới hạn tốc độ là lớp ít hộp thứ ba nhưng có AP cao nhất. Trong khi đó, 826 trên 1.017 hộp validation là biển nhỏ, với AP nhỏ chỉ khoảng 34\%. Kích thước biển có thể là khó khăn lớn hơn tần suất lớp. AP lớn giảm từ 73,75\% xuống 57,62\%, nhưng validation chỉ có 25 hộp lớn và lớp hiệu lệnh chỉ có một hộp. Riêng hộp này đóng góp khoảng 14,7 trong 16,1 điểm giảm, nên không thể xem đây là bằng chứng mô hình kém đi trên biển lớn.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{ap_tung_lop_can_bang.png}
+\caption{AP50:95 từng lớp của Faster R-CNN trên validation v2, trước và sau khi lấy mẫu cân bằng.}
+\label{fig:canbang}
+\end{figure}
+
+\paragraph{Chia lát ảnh.}
+Bảng~\ref{tab:tiling} so sánh các cách suy luận với cùng checkpoint YOLOv8s 1280 ở Bảng~\ref{tab:ap}. Chỉ dùng mảnh 640 làm AP50:95 giảm 4,92 điểm và AP nhỏ giảm 3,06 điểm. AP lớn cũng giảm mạnh, có thể do biển bị cắt ở biên mảnh hoặc được phóng to quá mức so với lúc huấn luyện. Gộp tất cả hộp từ mảnh 960 và ảnh nguyên cho kết quả cao nhất: AP50:95 tăng 1,90 điểm $[+0,49;\,+3,41]$ và AP nhỏ tăng 2,40 điểm $[+0,82;\,+3,95]$, còn AP lớn gần như giữ nguyên. Đây là cấu hình duy nhất trong sáu cấu hình chia lát có khoảng 95\% của cả hai chỉ số nằm trên 0. Gộp theo kích thước cho kết quả thấp hơn gộp tất cả.
+
+Thời gian trung bình tăng từ 14,00 lên 53,39 ms/ảnh. Phép đo này dùng RTX 3060, batch 1, tính sau khi đọc ảnh và gồm cả bước gộp, nên không so trực tiếp với 39,97 ms/ảnh ở trên. Cấu hình tốt nhất được chọn trên chính validation, vì vậy mức tăng có thể lạc quan và cần kiểm tra trên dữ liệu độc lập.
+
+\begin{table*}[t]
+\centering
+\begin{tabular}{lrrrrrr}
+\toprule
+Cách suy luận & AP50 & AP50:95 & AP nhỏ & AP vừa & AP lớn & ms/ảnh\\
+\midrule
+Ảnh nguyên & 69,72 & 45,94 & 42,67 & \textbf{62,51} & 68,51 & \textbf{14,00}\\
+Chỉ mảnh 640 & 70,06 & 41,02 & 39,61 & 54,51 & 7,51 & 78,38\\
+Gộp tất cả, mảnh 640 & \textbf{75,52} & 45,48 & 42,21 & 60,64 & \textbf{69,37} & 92,41\\
+Gộp theo kích thước, mảnh 640 & 71,09 & 43,14 & 39,21 & 62,01 & 68,51 & 92,39\\
+Chỉ mảnh 960 & 72,70 & 46,22 & 43,73 & 61,13 & 38,92 & 39,34\\
+Gộp tất cả, mảnh 960 & 74,98 & \textbf{47,84} & \textbf{45,07} & 61,77 & 68,25 & 53,39\\
+Gộp theo kích thước, mảnh 960 & 72,65 & 46,84 & 43,70 & 62,43 & 68,51 & 53,36\\
+\bottomrule
+\end{tabular}
+\caption{COCO AP (\%) và thời gian của các cách suy luận với YOLOv8s 1280 trên 441 ảnh validation v2.}
+\label{tab:tiling}
+\end{table*}
+
+Trước đó, nhóm đã thử mảnh 640 trên một checkpoint YOLOv8s khác mới huấn luyện đến epoch 6: AP nhỏ tăng từ 32,10\% lên 33,77\% và AP50:95 giảm từ 37,71\% xuống 34,70\%. Mức tăng AP nhỏ này không lặp lại trên checkpoint chính, cho thấy hiệu quả chia lát phụ thuộc vào mô hình. Chi tiết nằm ở \texttt{docs/ket\_qua\_tiling\_video\_the\_anh.md}.
 
 \paragraph{Demo video bổ sung.}
 Đã xử lý 600 khung hình đầu của video giao thông Hà Nội CC0 của Poiana11 trên Wikimedia Commons, xuất video có hộp, tên lớp và độ tin cậy. Tốc độ 14,51 khung hình/giây gồm suy luận, vẽ và ghi, không gồm đọc, có khung đầu và trong lúc GPU đồng thời huấn luyện; chỉ mang tính tham khảo. Video không có nhãn để đánh giá định lượng và chưa xác minh là camera hành trình ô tô.
 
 \section{Kết luận}
-YOLOv8s 1280 đạt AP tổng thể và AP nhỏ cao nhất trên validation v2, còn Faster R-CNN dẫn đầu ở nhóm biển lớn. Kết quả cho thấy giá trị của việc báo cáo AP theo kích thước. Thí nghiệm tiếp theo cần kiểm soát batch khi đổi độ phân giải và đối chiếu AP từng lớp khi khảo sát lấy mẫu cân bằng hoặc chia lát.
+YOLOv8s 1280 đạt AP tổng thể và AP nhỏ cao nhất trên validation v2, còn Faster R-CNN có AP lớn cao nhất, dù nhóm này chỉ có 25 hộp. Lấy mẫu cân bằng lớp chưa cải thiện rõ AP của các lớp ít hộp. Gộp dự đoán trên ảnh nguyên và mảnh 960 tăng AP nhỏ 2,40 điểm mà không cần huấn luyện lại, nhưng chậm hơn khoảng 3,8 lần. Thí nghiệm tiếp theo cần kiểm soát batch khi đổi độ phân giải, lặp lại lấy mẫu cân bằng với nhiều seed và kiểm tra cấu hình chia lát trên dữ liệu độc lập.
 
 \section*{Limitations}
-Validation được dùng để chọn checkpoint. Một số ảnh test đã được xem khi rà nhãn và tập test từng được dùng đánh giá trong quá trình phát triển. So khớp ảnh trùng byte và mẫu thủ công nhỏ có thể bỏ qua ảnh gần trùng, nhãn sai hoặc thiếu. Các quyết định giữ ảnh ở 16 nhóm còn ở trạng thái đề xuất. Khác biệt cấu hình đầu vào và NMS giới hạn khả năng quy nguyên nhân cho kiến trúc. Phép đo tốc độ dựa trên một lần đo ảnh tĩnh. Hồ sơ thiếu checkpoint và prediction v2 để chạy lại đầy đủ các AP đã lưu.
+Validation được dùng để chọn checkpoint và cấu hình chia lát. AP lớn trên validation chỉ dựa trên 25 hộp nên dao động mạnh. Lấy mẫu cân bằng mới chạy một seed. Khoảng bootstrap lấy mẫu theo ảnh, chưa tính phụ thuộc giữa các ảnh cùng tuyến và dao động giữa các lần huấn luyện. Một số ảnh test đã được xem khi rà nhãn và tập test từng được dùng đánh giá trong quá trình phát triển. So khớp ảnh trùng byte và mẫu thủ công nhỏ có thể bỏ qua ảnh gần trùng, nhãn sai hoặc thiếu. Các quyết định giữ ảnh ở 16 nhóm còn ở trạng thái đề xuất. Khác biệt cấu hình đầu vào và NMS giới hạn khả năng quy nguyên nhân cho kiến trúc. Phép đo tốc độ dựa trên một lần đo ảnh tĩnh. Kho Git không kèm checkpoint và prediction v2; nhóm đã tính lại AP của YOLOv8s 1280 và Faster R-CNN từ checkpoint lưu cục bộ và thu được kết quả khớp Bảng~\ref{tab:ap}.
 
 \section*{Đóng góp của thành viên}
 Theo phân công trong milestone, Phạm Văn Minh phụ trách dữ liệu và mô hình, Hoàng Tuấn Anh phụ trách khảo sát mất cân bằng lớp và có nhật ký rà soát nhãn, Vũ Thế Anh phụ trách khảo sát chia lát và video. Nhóm cần xác nhận phần việc thực tế và tỉ lệ đóng góp của từng thành viên trước khi nộp.
 
 \section*{Khai báo sử dụng AI}
-ChatGPT/Codex hỗ trợ rà soát mã nguồn, kiểm tra dữ liệu, kiểm thử cục bộ, tổng hợp kết quả và soạn báo cáo, slide. Nhóm kiểm tra nhận định, tài liệu tham khảo và thông tin đóng góp trước khi nộp.
+ChatGPT/Codex hỗ trợ rà soát mã nguồn, kiểm tra dữ liệu, kiểm thử cục bộ, tổng hợp kết quả và soạn báo cáo, slide. Claude Code hỗ trợ viết script, chạy huấn luyện và đánh giá trên máy của nhóm, phân tích và soạn nội dung cho hai thí nghiệm lấy mẫu cân bằng lớp và chia lát. Nhóm kiểm tra nhận định, tài liệu tham khảo và thông tin đóng góp trước khi nộp.
 
 \bibliography{../tai_lieu_tham_khao/references}
 \end{document}
