@@ -9,6 +9,8 @@ from tkinter import filedialog, messagebox, ttk
 
 ROOT = Path(__file__).resolve().parent
 WEIGHTS = ROOT / 'experiments' / 'theanh_epoch6' / 'checkpoint.pt'
+if not WEIGHTS.is_file():  # A fresh clone only has the downloaded demo weights.
+    WEIGHTS = ROOT / 'demo' / 'checkpoints' / 'yolov8s_1280.pt'
 OUTPUT = ROOT / 'video_ket_qua'
 
 

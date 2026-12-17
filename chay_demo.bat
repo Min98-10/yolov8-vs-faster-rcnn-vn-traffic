@@ -18,6 +18,12 @@ if errorlevel 1 (
 )
 "%PY%" -c "import torch, torchvision, ultralytics, cv2, PIL, imageio_ffmpeg, huggingface_hub" 2>nul
 if errorlevel 1 "%PY%" -m pip install -r requirements-demo.txt
+"%PY%" demo\tai_trong_so.py
+if errorlevel 1 (
+  echo Demo weights are missing. See the message above.
+  pause
+  exit /b 1
+)
 start "" /min cmd /c "timeout /t 15 >nul & start http://127.0.0.1:8501"
 "%PY%" demo\app.py
 pause

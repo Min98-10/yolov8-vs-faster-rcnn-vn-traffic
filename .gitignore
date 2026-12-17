@@ -18,7 +18,8 @@ datasets/
 runs/
 kiem_tra_split_v1/
 kiem_tra_split_v2/
-tensorboard_logs/
+check/
+video_ket_qua/
 colab_upload_yolo1280/
 
 # Keep older experiment artifacts local while allowing ablation code and final results.
@@ -44,8 +45,6 @@ prediction*.json
 *.engine
 *.safetensors
 *.weights
-# Inference-only copies used by the demo app
-!/demo/checkpoints/*.pt
 
 # Packaged archives, temporary files and local logs
 *.zip

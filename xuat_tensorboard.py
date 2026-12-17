@@ -10,6 +10,7 @@ runs=[
  ('yolo640', 'Y1_v2_yolov8s_640-2/results.csv', 'yolo640_results.csv'),
  ('yolo1280', 'Y2_v2_yolov8s_1280/results.csv', 'yolo1280_results.csv'),
  ('fasterrcnn', 'F1_fasterrcnn_v2/metrics.jsonl', 'fasterrcnn_metrics.jsonl'),
+ ('fasterrcnn_balanced', 'F2_fasterrcnn_balanced/metrics.jsonl', 'mat_can_bang/fasterrcnn_balanced_metrics.jsonl'),
 ]
 for name,live,archived in runs:
  path=root/'experiments'/live

@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_WEIGHTS = ROOT / "yolov8_results/runs/clean090/best.pt"
+DEFAULT_WEIGHTS = ROOT / "demo/checkpoints/yolov8s_1280.pt"
 
 
 def main():
@@ -20,7 +20,7 @@ def main():
     args = parser.parse_args()
     for path in (args.image, args.weights):
         if not path.is_file():
-            parser.error(f"File not found: {path}")
+            parser.error(f"File not found: {path}. Run demo/tai_trong_so.py to download the default weights.")
     if args.imgsz < 1 or not 0 <= args.conf <= 1:
         parser.error("--imgsz must be positive and --conf must be between 0 and 1")
     if args.output and args.output.exists():

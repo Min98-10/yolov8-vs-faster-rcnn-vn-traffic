@@ -46,6 +46,5 @@
 Cắt từ "Hanoi2.webm" của Poiana11, Wikimedia Commons, giấy phép CC0: https://commons.wikimedia.org/wiki/File:Hanoi2.webm
 
 - `goc_16s.mp4`: giây 135-151 của video gốc.
-- `goc_34s.mp4`: ghép hai đoạn, giây 135-151 và 87-105.
 
-Video không có nhãn thật nên không dùng để tính độ chính xác. Các đoạn được chọn vì có biển báo rõ. Bản đã nhận diện sẵn là `da_nhan_dien_16s.mp4` và `da_nhan_dien_34s.mp4`.
+Video không có nhãn thật nên không dùng để tính độ chính xác. Đoạn này được chọn vì có biển báo rõ. Bản đã nhận diện sẵn là `da_nhan_dien_16s.mp4`.

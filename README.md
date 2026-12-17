@@ -2,6 +2,18 @@
 
 Dự án dùng YOLOv8s để phát hiện 7 nhóm biển báo trên bộ dữ liệu [ZA Traffic 2020](https://www.kaggle.com/datasets/phhasian0710/za-traffic-2020). Metadata ghi năm 2020, đơn vị đóng góp là Zalo.ai.
 
+Nhóm 14, Đề tài 1: Phạm Văn Minh (24022411), Hoàng Tuấn Anh (24022249), Vũ Thế Anh (24022261).
+
+| Cần xem | Vị trí |
+| --- | --- |
+| Báo cáo, slide | `docs/final/Nhom14_DeTai01.pdf`, `docs/final/Nhom14_DeTai01_slide.pdf` |
+| Proposal, milestone | `docs/proposal_milestone/` |
+| Chạy demo | Nhấn đúp `chay_demo.bat` (xem mục VN Traffic AI) |
+| Tái tạo bảng kết quả chính | `python bang_ket_qua.py` |
+| Kết quả đã lưu | `ket_qua_v2/`, `experiments/` |
+| Log huấn luyện | `tensorboard --logdir tensorboard_logs` |
+| Trọng số mô hình | [Hugging Face](https://huggingface.co/Min98-100/vn-traffic-sign-weights), không nằm trong Git |
+
 ## 1. Yêu cầu
 
 - Python 3.10 trở lên; Git nếu tải mã nguồn bằng lệnh clone.
@@ -18,7 +30,7 @@ Sau khi tạo và kích hoạt môi trường Python, chạy `python run_all.py`
 ## 2. Tải mã nguồn và tạo môi trường Python
 
 ```powershell
-git clone https://github.com/Min98-10/vn-traffic-sign-detection.git
+git clone <LINK_REPO_MOI> vn-traffic-sign-detection
 cd vn-traffic-sign-detection
 python -m venv .venv
 ```
@@ -147,7 +159,7 @@ vn-traffic-sign-detection/
 │   └── labels/
 │       ├── train/
 │       └── val/
-├── check/                        # 5 ảnh kiểm tra nhãn
+├── check/                        # 5 ảnh kiểm tra nhãn, tạo khi chạy
 ├── yolov8s.pt                    # Trọng số ban đầu
 └── runs/detect/
     └── yolov8s_1280/             # Kết quả huấn luyện
@@ -181,33 +193,38 @@ python prepare_split.py
 python tao_split_v2_reviewed.py
 python kiem_tra_v2.py
 python bang_ket_qua.py
-python main.py data/raw/traffic_train/images/1000.png --output experiments/demo/1000.jpg
+python demo/tai_trong_so.py
+python main.py demo/anh_mau/2_nhieu_bien/12210.png --output experiments/demo/12210.jpg
 ```
 
 Chỉ chạy hai lệnh tạo split khi thư mục đích chưa tồn tại. `bang_ket_qua.py` dựng lại bảng từ ba JSON COCOeval đã lưu. Để tính lại metric từ dự đoán, dùng `danh_gia_coco.py --annotations datasets/vn_signs_split_v2_reviewed/annotations/val.json --predictions <file-COCO-JSON> --output <file-metrics-JSON>` với cặp file cùng thí nghiệm.
 
-Demo dùng checkpoint bảy lớp `clean090` và có thể nhận checkpoint khác qua `--weights`. Checkpoint demo thuộc một lần huấn luyện trước thí nghiệm v2. Đầu ra JSON dùng tọa độ pixel `[x1, y1, x2, y2]`. Ảnh có hộp được tạo khi truyền `--output`.
+`main.py` mặc định dùng `demo/checkpoints/yolov8s_1280.pt` (tải bằng `demo/tai_trong_so.py`) và có thể nhận checkpoint khác qua `--weights`. Đây là checkpoint của cặp ablation có kiểm soát, khác checkpoint YOLOv8s 1280 trong bảng so sánh chính. Đầu ra JSON dùng tọa độ pixel `[x1, y1, x2, y2]`. Ảnh có hộp được tạo khi truyền `--output`.
 
-Chạy `python xuat_tensorboard.py` để dựng TensorBoard từ các số liệu theo epoch, rồi mở bằng `tensorboard --logdir tensorboard_logs`. Các log tái dựng lấy dữ liệu từ `ket_qua_v2/` khi thiếu file trong `experiments/`.
+Thư mục `tensorboard_logs/` chứa log của YOLOv8s 640, YOLOv8s 1280, Faster R-CNN và Faster R-CNN cân bằng lớp; mở bằng `tensorboard --logdir tensorboard_logs`. Đây là log dựng lại từ số liệu từng epoch bằng `xuat_tensorboard.py`, không phải log ghi trực tiếp khi huấn luyện. Nếu chạy lại script, xóa thư mục cũ trước để không bị trùng. Các log tái dựng lấy dữ liệu từ `ket_qua_v2/` khi thiếu file trong `experiments/`.
 
-Mã nguồn báo cáo và slide nằm trong `docs/final/`. Biên dịch tại thư mục đó bằng `latexmk -xelatex bao_cao.tex slide.tex` hoặc chạy `tectonic bao_cao.tex` và `tectonic slide.tex`. Báo cáo dùng [mẫu ACL chính thức](https://github.com/acl-org/acl-style-files) với BibTeX. Khi có mã nhóm và tỉ lệ đóng góp đã xác nhận, cập nhật mục đóng góp, biên dịch lại và đặt tên PDF nộp theo mẫu `NhomXX_DeTai01.pdf`.
+Báo cáo và slide bản PDF nằm trong `docs/final/`.
 
-Phân bổ 11 phút trình bày theo thứ tự slide: giới thiệu nhóm 30 giây, bài toán 1 phút, dữ liệu 1 phút 15 giây, hai detector 1 phút 30 giây, giao thức 1 phút, bảng kết quả 1 phút 15 giây, biển nhỏ và tốc độ 1 phút, rà soát và giới hạn 1 phút 15 giây, demo 1 phút 30 giây, kết luận 45 giây.
+## Phần mở rộng
+
+- `train_fasterrcnn.py --balance-train`: lấy mẫu cân bằng lớp; `so_sanh_mat_can_bang.py` so sánh với bản gốc. Kết quả: `ket_qua_v2/mat_can_bang/`.
+- `so_sanh_tiling.py`: so sánh ảnh nguyên, chia mảnh và gộp. Kết quả: `ket_qua_v2/tiling_yolo1280/`.
+- `ung_dung_video.py` (mở bằng `Mo_ung_dung.bat`): ứng dụng nhận diện video trên máy tính. Chạy `chay_demo.bat` một lần trước để có môi trường và trọng số.
 
 ## VN Traffic AI — ứng dụng cục bộ
 
-**Chạy nhanh trên máy mới (Windows, Python 3.10–3.13):** `git pull` rồi nhấn đúp `chay_demo.bat`. Lần đầu script tạo môi trường và tải thư viện nên cần Internet; các lần sau chạy ngay. Ảnh thử nằm trong `demo/anh_mau/`, video thử trong `demo/video_mau/`. Máy không có GPU NVIDIA vẫn chạy được nhưng chậm hơn nhiều.
+**Chạy nhanh trên máy mới (Windows, Python 3.10–3.13):** clone repo rồi nhấn đúp `chay_demo.bat`. Lần đầu script tạo môi trường và tải thư viện nên cần Internet; các lần sau chạy ngay. Ảnh thử nằm trong `demo/anh_mau/`, video thử trong `demo/video_mau/`. Máy không có GPU NVIDIA vẫn chạy được nhưng chậm hơn nhiều.
 
 Ứng dụng dashboard hỗ trợ nhận diện ảnh JPG/JPEG/PNG, video MP4/AVI/MOV, so sánh ba mô hình và xem kết quả ablation. Không cần chạy training hoặc thay đổi dataset để dùng ứng dụng.
 
 ### Cài đặt và khởi động trên Windows
 
-Cần Python, PyTorch và torchvision tương thích; giữ nguyên bản PyTorch/CUDA đang hoạt động. Từ thư mục gốc dự án, nếu môi trường hiện tại là `C:\trafic\.venv`:
+Cần Python, PyTorch và torchvision tương thích; giữ nguyên bản PyTorch/CUDA đang hoạt động. Từ thư mục gốc dự án:
 
 ```powershell
-cd C:\trafic\vn-traffic-sign-detection
-..\.venv\Scripts\python.exe -m pip install -r requirements-demo.txt
-..\.venv\Scripts\python.exe demo\app.py
+.\.venv\Scripts\python.exe -m pip install -r requirements-demo.txt
+.\.venv\Scripts\python.exe demo\tai_trong_so.py
+.\.venv\Scripts\python.exe demo\app.py
 ```
 
 Mở http://127.0.0.1:8501. Giữ terminal đang chạy; nhấn Ctrl+C để dừng. Nếu đã kích hoạt môi trường khác, thay đường dẫn Python bằng `python`. Không chạy hai máy chủ trên cùng cổng.
@@ -222,7 +239,7 @@ Mặc định dùng các checkpoint sau (cần có tệp cục bộ, không tự
 - YOLOv8s 1280: `experiments/ablation_study_v2/results/yolo1280_colab/best_resume.pt`.
 - Faster R-CNN: `experiments/F1_fasterrcnn_v2/best.pt`.
 
-Khi thiếu các tệp trên, ứng dụng dùng bản chỉ để suy luận trong `demo/checkpoints/` (có trong Git, kiểm tra bằng `sha256.json`). Bản này bỏ trạng thái optimizer; trọng số Faster R-CNN lưu ở FP16. So trên 111 ảnh validation với confidence 0,25: hai mô hình YOLO cho kết quả giống hệt bản gốc, Faster R-CNN giống lớp phát hiện ở 110/111 ảnh. Không dùng các tệp này để huấn luyện tiếp.
+Khi thiếu các tệp trên, ứng dụng dùng bản chỉ để suy luận trong `demo/checkpoints/` (`chay_demo.bat` tự tải từ [Hugging Face](https://huggingface.co/Min98-100/vn-traffic-sign-weights) bằng `demo/tai_trong_so.py` và kiểm tra theo `sha256.json`). Bản này bỏ trạng thái optimizer; trọng số Faster R-CNN lưu ở FP16. So trên 111 ảnh validation với confidence 0,25: hai mô hình YOLO cho kết quả giống hệt bản gốc, Faster R-CNN giống lớp phát hiện ở 110/111 ảnh. Không dùng các tệp này để huấn luyện tiếp.
 
 Hai checkpoint YOLO mặc định được kiểm tra SHA-256 so với `experiments/ablation_study_final/metadata/checkpoint_provenance.json`. Nút **Đồng bộ YOLO 1280** đọc tệp `training/yolo1280_v2/best_resume.pt` từ dataset `Min98-10/vn-traffic-sign-dataset`, nhánh `yolo1280-v2-checkpoints`, dùng thông tin xác thực Hugging Face đã cấu hình. Cần mạng và quyền đọc repository. Tệp được kiểm tra và lưu theo SHA-256 trong `checkpoints/huggingface/`, cùng manifest để khôi phục sau khi khởi động lại; checkpoint cũ không bị ghi đè. Chỉ tải checkpoint từ nguồn tin cậy vì PyTorch/Ultralytics có thể giải tuần tự mã Python. Có thể đặt `YOLO1280_CHECKPOINT` trước khi chạy để chọn tệp cục bộ khác; checkpoint vẫn được kiểm tra khi nạp.
 
