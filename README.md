@@ -53,7 +53,7 @@ Sau khi tạo và kích hoạt môi trường Python, chạy `python run_all.py`
 ## 2. Tải mã nguồn và tạo môi trường Python
 
 ```powershell
-git clone <LINK_REPO_MOI> vn-traffic-sign-detection
+git clone https://github.com/Min98-10/yolov8-vs-faster-rcnn-vn-traffic-signs.git vn-traffic-sign-detection
 cd vn-traffic-sign-detection
 python -m venv .venv
 ```
