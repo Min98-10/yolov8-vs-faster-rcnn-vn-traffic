@@ -1,4 +1,4 @@
-﻿# Phát hiện biển báo giao thông Việt Nam bằng YOLOv8
+# Phát hiện biển báo giao thông Việt Nam bằng YOLOv8
 
 Dự án dùng YOLOv8s để phát hiện 7 nhóm biển báo trên bộ dữ liệu [ZA Traffic 2020](https://www.kaggle.com/datasets/phhasian0710/za-traffic-2020). Metadata ghi năm 2020, đơn vị đóng góp là Zalo.ai.
 
@@ -13,6 +13,29 @@ Nhóm 14, Đề tài 1: Phạm Văn Minh (24022411), Hoàng Tuấn Anh (24022249
 | Kết quả đã lưu | `ket_qua_v2/`, `experiments/` |
 | Log huấn luyện | `tensorboard --logdir tensorboard_logs` |
 | Trọng số mô hình | [Hugging Face](https://huggingface.co/Min98-100/vn-traffic-sign-weights), không nằm trong Git |
+
+## Dữ liệu
+
+Ảnh và nhãn không nằm trong Git do dung lượng. Nguồn gốc: [ZA Traffic 2020 trên Kaggle](https://www.kaggle.com/datasets/phhasian0710/za-traffic-2020) (4.500 ảnh; trang Kaggle không ghi rõ giấy phép nên nhóm không đăng lại công khai).
+
+Bộ dữ liệu dùng trong báo cáo (v2) được chia theo tuyến đường sau khi bỏ hộp trùng và 31 ảnh trùng:
+
+| Tập | Ảnh | Hộp | Tuyến |
+| --- | ---: | ---: | ---: |
+| Train | 3.573 | 8.521 | 30 |
+| Validation | 441 | 1.017 | 4 |
+| Test | 455 | 1.211 | 4 |
+
+Danh sách ảnh từng tập nằm trong `ket_qua_v2/splits/`. Để tạo lại, làm mục 2 rồi chạy:
+
+```powershell
+.\.venv\Scripts\python.exe setup_data.py
+.\.venv\Scripts\python.exe prepare_split.py
+.\.venv\Scripts\python.exe tao_split_v2_reviewed.py
+.\.venv\Scripts\python.exe kiem_tra_v2.py
+```
+
+Kết quả nằm trong `datasets/vn_signs_split_v2_reviewed/`. Nhóm có lưu riêng một bản đã chia sẵn trên Hugging Face (private); liên hệ nhóm nếu cần quyền truy cập. Chỉ chạy demo thì không cần tải dữ liệu.
 
 ## 1. Yêu cầu
 
