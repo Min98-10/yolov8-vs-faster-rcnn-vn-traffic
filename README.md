@@ -8,6 +8,7 @@ Nhóm 14, Đề tài 1: Phạm Văn Minh (24022411), Hoàng Tuấn Anh (24022249
 | --- | --- |
 | Báo cáo, slide | `docs/final/Nhom14_DeTai01.pdf`, `docs/final/Nhom14_DeTai01_slide.pdf` |
 | Proposal, milestone | `docs/proposal_milestone/` |
+| Phân công, lịch sử repo | `docs/phan_cong/PHAN_CONG.md` |
 | Chạy demo | Nhấn đúp `chay_demo.bat` (xem mục VN Traffic AI) |
 | Tái tạo bảng kết quả chính | `python bang_ket_qua.py` |
 | Kết quả đã lưu | `ket_qua_v2/`, `experiments/` |
