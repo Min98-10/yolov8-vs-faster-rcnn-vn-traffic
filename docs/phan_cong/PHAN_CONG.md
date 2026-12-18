@@ -16,6 +16,13 @@ Danh sách đầy đủ: [LICH_SU_COMMIT.md](LICH_SU_COMMIT.md).
 
 Phân công theo mục "Đóng góp của thành viên" trong [báo cáo](../final/Nhom14_DeTai01.pdf). Cột **Tài khoản commit** là tài khoản Git ghi trong lịch sử. Tài khoản này có chỗ khác người phụ trách, vì nó chỉ cho biết commit được tạo từ tài khoản nào.
 
+**Hai giai đoạn làm việc** (bổ sung ngày 18/12/2026):
+
+- **Phần cơ bản, trước khi phân công ngày 03/12/2026:** Phạm Văn Minh phụ trách huấn luyện YOLOv8s, Faster R-CNN và đánh giá; Hoàng Tuấn Anh cùng tham gia, hỗ trợ huấn luyện và xuất kết quả. Code chủ yếu được đẩy từ máy của Minh nên phần lớn commit đứng tên `Min98-10`.
+- **Phần mở rộng, từ ngày 03/12/2026:** nhóm chia việc riêng cho từng người theo [bản phân công](../bao_cao_hang_ngay/2026-12-03/Phan_cong_cong_viec.docx).
+
+Bản phân công và nhật ký ngày 03/12 ghi phần cơ bản là việc của Minh, chưa nêu phần tham gia của Tuấn Anh. Số commit theo tài khoản không phản ánh tỉ lệ đóng góp.
+
 ### Phạm Văn Minh (24022411), 40%
 
 | Công việc | File chính | Commit liên quan | Tài khoản commit |
@@ -34,7 +41,7 @@ Phân công theo mục "Đóng góp của thành viên" trong [báo cáo](../fin
 | Thống kê phân bố lớp, nhật ký công việc | `docs/bao_cao_hang_ngay/` | `0c976a6`, `ce26d70` | Sotatek-HoangAnh15 |
 | Lấy mẫu cân bằng lớp cho Faster R-CNN | `train_fasterrcnn.py` (`--balance-train`) | `03edd73` | Sotatek-HoangAnh15 |
 | Thí nghiệm và so sánh mất cân bằng lớp | `so_sanh_mat_can_bang.py`, `ket_qua_v2/mat_can_bang/` | `8b4966b`, `bae4055` | Min98-10 |
-| Hỗ trợ đánh giá COCO, xuất TensorBoard | `danh_gia_coco.py`, `xuat_tensorboard.py` | `881057c` | Sotatek-HoangAnh15 |
+| Hỗ trợ Phạm Văn Minh huấn luyện và xuất kết quả | `train_fasterrcnn.py`, `danh_gia_coco.py`, `xuat_tensorboard.py` | `881057c` | Sotatek-HoangAnh15 |
 | Proposal, milestone, tài liệu tham khảo, báo cáo, slide | `docs/proposal_milestone/`, `docs/tai_lieu_tham_khao/`, `docs/final/` | `b8cb749`, `be9ae22`, `881057c`, `bae4055`, `6efc341` | Min98-10, Sotatek-HoangAnh15 |
 
 ### Vũ Thế Anh (24022261), 20%
@@ -45,9 +52,9 @@ Phân công theo mục "Đóng góp của thành viên" trong [báo cáo](../fin
 | Chia tập theo tuyến, kiểm tra nhãn, rà soát 16 nhóm ảnh trùng | `prepare_split.py`, `tao_split_v2_reviewed.py`, `kiem_tra_v2.py`, `bao_cao_eda/` | `3950134`, `530989e` | Min98-10 |
 | Rà thủ công 28 ảnh nhãn | `docs/bao_cao_hang_ngay/2026-12-07/` (nhật ký của Hoàng Tuấn Anh) | `ce26d70` | Sotatek-HoangAnh15 |
 | Khôi phục dữ liệu train/validation | `khoi_phuc_train.py`, `khoi_phuc_validation.py` | `a39fa68` | theanh |
-| Khảo sát tiling ban đầu, demo video | `demo_the_anh.py`, `ket_qua_v2/the_anh_epoch6/` | `a39fa68`, `634dd22` | theanh |
+| Demo video; khảo sát tiling ban đầu (báo cáo không nêu riêng) | `demo_the_anh.py`, `ket_qua_v2/the_anh_epoch6/` | `a39fa68`, `634dd22` | theanh |
 | Demo web | `demo/` | `530989e`, `9253e71`, `31f7868` | Min98-10 |
-| Ứng dụng video trên máy tính | `ung_dung_video.py` | `8d53d40` | theanh |
+| Ứng dụng video trên máy tính (báo cáo không nêu riêng) | `ung_dung_video.py` | `8d53d40` | theanh |
 
 ## 3. Công cụ AI
 
